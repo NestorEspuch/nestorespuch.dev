@@ -73,7 +73,7 @@ function iniciar(): void {
   const escala = 0.5;
   const ajustar = () => {
     lienzo.width = Math.max(1, Math.round(innerWidth * escala));
-    lienzo.height = Math.max(1, Math.round(innerHeight * escala));
+    lienzo.height = Math.max(1, Math.round((lienzo.clientHeight || innerHeight) * escala));
     gl.viewport(0, 0, lienzo.width, lienzo.height);
   };
   ajustar();
