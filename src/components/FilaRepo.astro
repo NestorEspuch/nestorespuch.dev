@@ -1,0 +1,60 @@
+---
+interface Props {
+  nombre?: string;
+  descripcion?: string;
+  stack?: string;
+  url?: string;
+}
+const { nombre = "", descripcion = "", stack = "", url = "" } = Astro.props;
+---
+
+<li class="repo-li">
+  <a class="repo reticula" href={url || undefined} target="_blank" rel="noopener noreferrer">
+    <span class="stack tenue">{stack}</span>
+    <span class="nombre-repo" set:html={nombre.replace(/\./g, ".<wbr>")} />
+    <span class="desc">{descripcion}</span>
+  </a>
+</li>
+
+<style>
+  .repo-li {
+    border-top: 1px solid var(--linea);
+  }
+  .repo {
+    padding-top: 22px;
+    padding-bottom: 22px;
+    align-items: baseline;
+    text-decoration: none;
+  }
+  .tenue {
+    color: var(--niebla-3);
+  }
+  .nombre-repo {
+    grid-column: 2;
+    font-size: clamp(24px, 2.1vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .desc {
+    grid-column: 3 / span 2;
+    color: var(--niebla-2);
+  }
+  .repo:hover .nombre-repo,
+  .repo:focus-visible .nombre-repo {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--niebla-3);
+  }
+  @media (max-width: 820px) {
+    .nombre-repo,
+    .desc,
+    .stack {
+      grid-column: 1 / -1;
+    }
+    .repo {
+      row-gap: 4px;
+    }
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+interface Props {
+  num: number;
+  titulo: string;
+  frase: string;
+  id: string;
+}
+
+const { num, titulo, frase, id } = Astro.props;
+const numero = `/${String(num).padStart(2, "0")}`;
+---
+
+<div class:list={["cap", { der: num % 2 === 1 }]}>
+  <div class="bloque">
+    <span class="num" aria-hidden="true">{numero}</span>
+    <h2 id={id} tabindex="-1" aria-describedby={`${id}-frase`}>{titulo}</h2>
+    <p class="frase" id={`${id}-frase`}>{frase}</p>
+  </div>
+</div>
+
+<style>
+  .cap {
+    border-top: 1px solid var(--linea);
+    padding: 14px var(--m) 0;
+    font-size: 15px;
+    display: flex;
+    justify-content: flex-start;
+  }
+  .cap.der {
+    justify-content: flex-end;
+  }
+  .bloque {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 16px;
+    max-width: 100%;
+  }
+  .der .bloque {
+    grid-template-columns: minmax(0, 1fr) auto;
+    text-align: right;
+  }
+  h2:focus:not(:focus-visible) {
+    outline: none;
+  }
+  h2 {
+    grid-column: 2;
+    font-size: inherit;
+    font-weight: 500;
+    color: var(--niebla);
+  }
+  .num {
+    grid-column: 1;
+    grid-row: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--niebla-3);
+  }
+  .frase {
+    grid-column: 2;
+    color: var(--niebla-2);
+    font-weight: 400;
+    max-width: 52ch;
+  }
+  .der h2,
+  .der .frase {
+    grid-column: 1;
+  }
+  .der .num {
+    grid-column: 2;
+  }
+</style>

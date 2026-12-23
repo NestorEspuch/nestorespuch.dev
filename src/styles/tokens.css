@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/fonts/SpaceGrotesk-VF.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --noche: #1b1520;
+  --noche-2: #231b2a;
+  --ciruela: #4a2a5e;
+  --niebla: #efe9f3;
+  --niebla-2: #bdb3c6;
+  --niebla-3: #998ea5;
+  --lila: #b794d6;
+  --linea: rgba(239, 233, 243, 0.16);
+  --m: clamp(16px, 2.2vw, 32px);
+  --logo: 48px;
+  --alto-cabecera: calc(var(--m) + var(--logo) + 4px + 12px + 24px);
+}
+
+@media (max-width: 820px) {
+  :root {
+    --logo: 36px;
+  }
+}

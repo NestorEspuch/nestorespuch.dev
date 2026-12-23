@@ -1,0 +1,24 @@
+---
+import CabeceraSeccion from "./CabeceraSeccion.astro";
+import { personal } from "../data/personal";
+
+interface Props {
+  num: number;
+}
+const { num } = Astro.props;
+---
+
+<section id="como-soy" aria-labelledby="t-como-soy">
+  <CabeceraSeccion {num} titulo="Cómo soy" frase={personal.frase} id="t-como-soy" />
+  <p class="declaracion" data-revelado>{personal.texto}</p>
+</section>
+
+<script>
+  import "../scripts/revelado";
+</script>
+
+<style>
+  section {
+    margin-top: 22vh;
+  }
+</style>

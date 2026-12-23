@@ -1,0 +1,190 @@
+---
+import CabeceraSeccion from "./CabeceraSeccion.astro";
+import { experiencia, formacion } from "../data/experiencia";
+
+interface Props {
+  num: number;
+}
+
+const { num } = Astro.props;
+
+const anio = (ym: string) => ym.slice(0, 4);
+const anios = (periodos: { inicio: string; fin: string | null }[]) => {
+  const desde = anio(periodos[0].inicio);
+  const ultimo = periodos[periodos.length - 1].fin;
+  const hasta = ultimo === null ? "hoy" : anio(ultimo);
+  return desde === hasta ? desde : `${desde} – ${hasta}`;
+};
+---
+
+<section id="experiencia" aria-labelledby="t-experiencia">
+  <CabeceraSeccion {num} titulo="Experiencia" frase="Dónde he trabajado y qué hice en cada sitio." id="t-experiencia" />
+  <ul class="filas">
+    {
+      experiencia.map((p) => (
+        <li class="puesto">
+          <details>
+            <summary class="reticula fila">
+              <span class="anios tenue">{anios(p.periodos)}</span>
+              <span class="empresa">{p.empresa}</span>
+              <span class="rol">{p.rol}</span>
+              <span class="lugar tenue">
+                {p.lugar}
+                <span class="mas" aria-hidden="true" />
+              </span>
+            </summary>
+            <div class="reticula detalle">
+              <p class="resumen">{p.resumen}</p>
+              <ul class="puntos">
+                {p.detalle.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+              <p class="stack tenue">{p.stack.join(" · ")}</p>
+            </div>
+          </details>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="formacion reticula">
+    <span class="tenue">{formacion.periodo}</span>
+    <span class="empresa">{formacion.centro}</span>
+    <span class="rol">{formacion.titulo}</span>
+  </p>
+</section>
+
+<style>
+  section {
+    margin-top: 22vh;
+  }
+  .filas {
+    list-style: none;
+    padding: 0;
+    margin: 4vh 0 0;
+  }
+  .puesto {
+    border-top: 1px solid var(--linea);
+  }
+  .puesto:last-child {
+    border-bottom: 1px solid var(--linea);
+  }
+  summary {
+    padding-top: 22px;
+    padding-bottom: 22px;
+    align-items: baseline;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .tenue {
+    color: var(--niebla-3);
+  }
+  .empresa {
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .rol {
+    color: var(--niebla-2);
+  }
+  .lugar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .mas {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin-top: 0.4em;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .mas::before,
+  .mas::after {
+    content: "";
+    position: absolute;
+    background: currentColor;
+  }
+  .mas::before {
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+  }
+  .mas::after {
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+  }
+  details[open] .mas {
+    transform: rotate(45deg);
+  }
+  summary:hover .empresa {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--niebla-3);
+  }
+  .detalle {
+    padding-bottom: 28px;
+    align-items: start;
+  }
+  .resumen {
+    grid-column: 2 / span 2;
+    color: var(--niebla);
+    max-width: 60ch;
+  }
+  .puntos {
+    grid-column: 2 / span 2;
+    padding-left: 1.1em;
+    color: var(--niebla-2);
+    max-width: 66ch;
+  }
+  .puntos li + li {
+    margin-top: 6px;
+  }
+  .stack {
+    grid-column: 2 / span 2;
+    font-size: 15px;
+    max-width: 66ch;
+  }
+  .formacion {
+    margin-top: 22px;
+    align-items: baseline;
+    font-size: 15px;
+  }
+  .formacion .empresa {
+    font-size: inherit;
+    letter-spacing: 0;
+    font-weight: 500;
+  }
+  @media (max-width: 820px) {
+    summary {
+      row-gap: 4px;
+    }
+    .anios {
+      grid-column: 1 / -1;
+    }
+    .empresa,
+    .rol {
+      grid-column: 1 / -1;
+    }
+    .lugar {
+      grid-column: 1 / -1;
+    }
+    .resumen,
+    .puntos,
+    .stack {
+      grid-column: 1 / -1;
+    }
+    .formacion span {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

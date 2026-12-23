@@ -1,0 +1,90 @@
+---
+interface Props {
+  hayCV: boolean;
+}
+const { hayCV } = Astro.props;
+---
+
+{
+  hayCV && (
+    <dialog id="visor-cv" aria-labelledby="visor-cv-titulo">
+      <div class="barra">
+        <h2 id="visor-cv-titulo">Mi CV</h2>
+        <a href="/cv.pdf" download="CV-Nestor-Espuch.pdf">Descargar</a>
+        <form method="dialog">
+          <button type="submit" class="cerrar">Cerrar</button>
+        </form>
+      </div>
+      <object type="application/pdf" data-src="/cv.pdf" aria-label="Vista previa del CV">
+        <p>
+          Tu navegador no puede mostrar el PDF aquí. <a href="/cv.pdf" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a> o
+          <a href="/cv.pdf" download="CV-Nestor-Espuch.pdf">descárgalo</a>.
+        </p>
+      </object>
+    </dialog>
+  )
+}
+
+{hayCV && <script>import "../scripts/cv";</script>}
+
+<style is:global>
+  html:has(dialog#visor-cv[open]) {
+    overflow: hidden;
+  }
+</style>
+
+<style>
+  dialog {
+    margin: auto;
+    width: min(960px, calc(100vw - 2 * var(--m)));
+    height: min(90vh, 1100px);
+    padding: 0;
+    color: var(--niebla);
+    background: var(--noche-2);
+    border: 1px solid var(--linea);
+    border-radius: 6px;
+  }
+  dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  dialog::backdrop {
+    background: rgba(27, 21, 32, 0.72);
+  }
+  .barra {
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--linea);
+  }
+  h2 {
+    margin: 0 auto 0 0;
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .barra a {
+    color: var(--niebla);
+  }
+  .barra form {
+    margin: 0;
+  }
+  .cerrar {
+    font: inherit;
+    color: var(--niebla-2);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
+  object {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: var(--niebla);
+  }
+  object p {
+    padding: 20px;
+    color: var(--noche);
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import { sitio } from "../data/sitio";
+
+interface Props {
+  hayCV: boolean;
+}
+
+const { hayCV } = Astro.props;
+---
+
+<header class="top reticula">
+  <a class="marca" href="#inicio" aria-label={`${sitio.nombre}, inicio`}>
+    <svg viewBox="40 38 176 170" aria-hidden="true" focusable="false">
+      <path d="M40 174 V128 A86 86 0 0 1 212 128 V188 L192 208 V128 A66 66 0 0 0 60 128 V174 Z" />
+      <path d="M172 128 A46 46 0 1 0 164.14 153.72 L147.55 142.54 A26 26 0 1 1 152 128 Z" />
+      <path d="M90 118 H170.9 A46 46 0 0 1 170.9 138 H90 Z" />
+      <path d="M188 52 A14 14 0 1 0 216 52 A14 14 0 1 0 188 52 Z" />
+    </svg>
+  </a>
+  <nav class="der" aria-label="Principal">
+    <a href={`mailto:${sitio.email}`}>Escríbeme</a>
+    {hayCV && <a id="abrir-cv" href="/cv.pdf" target="_blank" rel="noopener">CV</a>}
+    <button type="button" id="abrir-paleta" aria-haspopup="dialog" hidden></button>
+  </nav>
+</header>
+
+<script>
+  const cab = document.querySelector<HTMLElement>("header.top");
+  const marcar = () => cab?.classList.toggle("difuso", scrollY > 24);
+  addEventListener("scroll", marcar, { passive: true });
+  marcar();
+</script>
+
+<style>
+  .top {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 20;
+    padding-top: var(--m);
+    font-size: 15px;
+    line-height: 1.3;
+    padding-bottom: 12px;
+    color: var(--niebla);
+    align-items: center;
+  }
+  .top::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -20px;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(27, 21, 32, 0.22);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 28px), transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .top.difuso::before {
+    opacity: 1;
+  }
+  .top a {
+    text-decoration: none;
+  }
+  .der a,
+  .der button {
+    padding-block: 4px;
+  }
+  .marca {
+    grid-column: span 2;
+    justify-self: start;
+    display: flex;
+    padding-block: 2px;
+  }
+  .marca svg {
+    display: block;
+    height: var(--logo);
+    width: auto;
+    aspect-ratio: 176 / 170;
+    fill: var(--niebla);
+  }
+  .der {
+    grid-column: 3 / -1;
+    justify-self: end;
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .der button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 4px 0;
+    min-width: 2ch;
+  }
+</style>

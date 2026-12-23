@@ -1,0 +1,53 @@
+---
+import CabeceraSeccion from "./CabeceraSeccion.astro";
+import { certificaciones } from "../data/certificaciones";
+
+interface Props {
+  num: number;
+}
+
+const { num } = Astro.props;
+---
+
+{
+  certificaciones.length > 0 && (
+    <section id="certificaciones" aria-labelledby="t-certificaciones">
+      <CabeceraSeccion {num} titulo="Certificaciones" frase="Lo que he acreditado." id="t-certificaciones" />
+      <ul class="filas">
+        {certificaciones.map((c) => (
+          <li class="reticula fila">
+            <span class="tenue">{c.fecha}</span>
+            <span class="nombre">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.nombre}</a> : c.nombre}</span>
+            <span class="tenue">{c.emisor}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  section {
+    margin-top: 22vh;
+  }
+  .filas {
+    list-style: none;
+    padding: 0;
+    margin: 4vh 0 0;
+  }
+  .fila {
+    border-top: 1px solid var(--linea);
+    padding-top: 22px;
+    padding-bottom: 22px;
+    align-items: baseline;
+  }
+  .tenue {
+    color: var(--niebla-3);
+  }
+  .nombre {
+    font-size: clamp(22px, 2vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+</style>

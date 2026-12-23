@@ -1,0 +1,97 @@
+---
+import { textoAnios, textoMeses } from "../lib/experiencia";
+
+interface Props {
+  meses: number;
+}
+
+const { meses } = Astro.props;
+---
+
+<span class="anios">
+  <button type="button" id="anios" aria-describedby="anios-tip">{textoAnios(meses)}</button>
+  <span role="tooltip" id="anios-tip">{textoMeses(meses)}</span>
+</span>
+
+<script>
+  const boton = document.getElementById("anios");
+  const tip = document.getElementById("anios-tip");
+  if (boton && tip) {
+    const mostrar = (v: boolean) => tip.classList.toggle("abierto", v);
+    const caja = boton.parentElement!;
+    caja.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") mostrar(true);
+    });
+    caja.addEventListener("pointerleave", (e) => {
+      if (e.pointerType === "mouse" && !boton.matches(":focus-visible")) mostrar(false);
+    });
+    boton.addEventListener("pointerup", (e) => {
+      if (e.pointerType === "touch") mostrar(!tip.classList.contains("abierto"));
+    });
+    boton.addEventListener("focus", () => {
+      if (boton.matches(":focus-visible")) mostrar(true);
+    });
+    boton.addEventListener("blur", () => mostrar(false));
+    document.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" && !boton.contains(e.target as Node)) mostrar(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") mostrar(false);
+    });
+  }
+</script>
+
+<style>
+  .anios {
+    position: relative;
+    display: inline-block;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: help;
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--niebla-3);
+  }
+  [role="tooltip"] {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--niebla);
+    background: var(--noche-2);
+    border: 1px solid var(--linea);
+    border-radius: 8px;
+    padding: 8px 12px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.15s, visibility 0.15s;
+    z-index: 30;
+  }
+  [role="tooltip"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+  }
+  @media (max-width: 1000px) {
+    [role="tooltip"] {
+      left: auto;
+      right: 0;
+    }
+  }
+  [role="tooltip"].abierto {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>

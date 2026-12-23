@@ -1,0 +1,27 @@
+---
+import CabeceraSeccion from "./CabeceraSeccion.astro";
+import { textoAnios } from "../lib/experiencia";
+
+interface Props {
+  num: number;
+  meses: number;
+}
+
+const { num, meses } = Astro.props;
+const texto = `Llevo ${textoAnios(meses)} construyendo aplicaciones de extremo a extremo con Angular y Spring Boot, en consultoría y en producto. No espero a que me pidan las cosas: si algo se puede hacer mejor, lo propongo y lo construyo.`;
+---
+
+<section id="quien-soy" aria-labelledby="t-quien-soy">
+  <CabeceraSeccion {num} titulo="Quién soy" frase="Técnico, con criterio propio." id="t-quien-soy" />
+  <p class="declaracion" data-revelado>{texto}</p>
+</section>
+
+<script>
+  import "../scripts/revelado";
+</script>
+
+<style>
+  section {
+    margin-top: 22vh;
+  }
+</style>

@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Fondo from "../components/Fondo.astro";
+import Cabecera from "../components/Cabecera.astro";
+import Inicio from "../components/Inicio.astro";
+import QuienSoy from "../components/QuienSoy.astro";
+import Experiencia from "../components/Experiencia.astro";
+import Certificaciones from "../components/Certificaciones.astro";
+import Spinefy from "../components/Spinefy.astro";
+import IA from "../components/IA.astro";
+import Proyectos from "../components/Proyectos.astro";
+import ComoSoy from "../components/ComoSoy.astro";
+import EstaWeb from "../components/EstaWeb.astro";
+import Contacto from "../components/Contacto.astro";
+import Paleta from "../components/Paleta.astro";
+import VisorCV from "../components/VisorCV.astro";
+import Pie from "../components/Pie.astro";
+import { certificaciones } from "../data/certificaciones";
+import { experiencia } from "../data/experiencia";
+import { hayCV as tieneCV, dirPublic } from "../lib/cv";
+import { mesesTrabajados } from "../lib/experiencia";
+
+const meses = mesesTrabajados(
+  experiencia.flatMap((p) => p.periodos),
+  new Date(),
+);
+const hayCV = tieneCV(dirPublic());
+
+const secciones = ["quien-soy", "experiencia", ...(certificaciones.length > 0 ? ["certificaciones"] : []),
+  "spinefy",
+  "ia",
+  "proyectos",
+  "como-soy",
+  "esta-web",
+  "contacto",
+];
+const nombres: Record<string, string> = {
+  "quien-soy": "Quién soy",
+  experiencia: "Experiencia",
+  certificaciones: "Certificaciones",
+  spinefy: "Spinefy (proyecto)",
+  ia: "IA en mi día a día",
+  proyectos: "Más proyectos",
+  "como-soy": "Cómo soy",
+  "esta-web": "Esta web",
+  contacto: "Contacto",
+};
+const destinosSecciones = [{ id: "inicio", nombre: "Inicio" }, ...secciones.map((id) => ({ id, nombre: nombres[id] }))];
+const num = (id: string) => secciones.indexOf(id) + 2;
+---
+
+<Base
+  title="Néstor Espuch — Desarrollador Angular + Spring Boot"
+  description="Portfolio de Néstor Espuch, desarrollador Angular + Spring Boot en Petrer, Alicante."
+>
+  <Fondo />
+  <Cabecera hayCV={hayCV} />
+  <Paleta secciones={destinosSecciones} hayCV={hayCV} />
+  <VisorCV hayCV={hayCV} />
+  <main>
+    <Inicio meses={meses} />
+    <QuienSoy num={num("quien-soy")} meses={meses} />
+    <Experiencia num={num("experiencia")} />
+    <Certificaciones num={num("certificaciones")} />
+    <Spinefy num={num("spinefy")} />
+    <IA num={num("ia")} />
+    <Proyectos num={num("proyectos")} />
+    <ComoSoy num={num("como-soy")} />
+    <EstaWeb num={num("esta-web")} />
+    <Contacto num={num("contacto")} />
+  </main>
+  <Pie />
+</Base>

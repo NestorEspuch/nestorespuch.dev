@@ -1,0 +1,20 @@
+---
+import { sitio } from "../data/sitio";
+const anio = new Date().getFullYear();
+---
+
+<footer class="reticula">
+  <p>© {anio} {sitio.nombre} · {sitio.dominio}</p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 18vh;
+    padding-top: 18px;
+    padding-bottom: 28px;
+    border-top: 1px solid var(--linea);
+    font-size: 13px;
+    color: var(--niebla-3);
+    display: block;
+  }
+</style>

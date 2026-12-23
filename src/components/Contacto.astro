@@ -1,0 +1,64 @@
+---
+import CabeceraSeccion from "./CabeceraSeccion.astro";
+import { sitio } from "../data/sitio";
+
+interface Props {
+  num: number;
+}
+const { num } = Astro.props;
+---
+
+<section id="contacto" aria-labelledby="t-contacto">
+  <CabeceraSeccion {num} titulo="Contacto" frase="Escríbeme y te respondo." id="t-contacto" />
+  <div class="reticula cuerpo">
+    <p class="email"><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>
+    <p class="redes">
+      <a href={sitio.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={sitio.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  section {
+    margin-top: 22vh;
+  }
+  .cuerpo {
+    margin-top: 6vh;
+    align-items: baseline;
+    row-gap: 28px;
+  }
+  .email {
+    grid-column: 1 / -1;
+    font-size: clamp(28px, 4vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    grid-row: 1;
+  }
+  .email a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+    text-decoration-color: var(--niebla-3);
+  }
+  .email a:hover {
+    text-decoration-color: var(--niebla);
+  }
+  .redes {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+    display: flex;
+    gap: 28px;
+  }
+  .redes a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--niebla-3);
+  }
+  .redes a:hover {
+    text-decoration-color: var(--niebla);
+  }
+</style>
