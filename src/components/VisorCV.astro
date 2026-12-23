@@ -1,31 +1,31 @@
 ---
 interface Props {
-  hayCV: boolean;
+  cv: string | null;
 }
-const { hayCV } = Astro.props;
+const { cv } = Astro.props;
 ---
 
 {
-  hayCV && (
+  cv && (
     <dialog id="visor-cv" aria-labelledby="visor-cv-titulo">
       <div class="barra">
         <h2 id="visor-cv-titulo">Mi CV</h2>
-        <a href="/cv.pdf" download="CV-Nestor-Espuch.pdf">Descargar</a>
+        <a href={cv} download="CV-Nestor-Espuch.pdf">Descargar</a>
         <form method="dialog">
           <button type="submit" class="cerrar">Cerrar</button>
         </form>
       </div>
-      <object type="application/pdf" data-src="/cv.pdf" aria-label="Vista previa del CV">
+      <object type="application/pdf" data-src={cv} aria-label="Vista previa del CV">
         <p>
-          Tu navegador no puede mostrar el PDF aquí. <a href="/cv.pdf" target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a> o
-          <a href="/cv.pdf" download="CV-Nestor-Espuch.pdf">descárgalo</a>.
+          Tu navegador no puede mostrar el PDF aquí. <a href={cv} target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a> o
+          <a href={cv} download="CV-Nestor-Espuch.pdf">descárgalo</a>.
         </p>
       </object>
     </dialog>
   )
 }
 
-{hayCV && <script>import "../scripts/cv";</script>}
+{cv && <script>import "../scripts/cv";</script>}
 
 <style is:global>
   html:has(dialog#visor-cv[open]) {

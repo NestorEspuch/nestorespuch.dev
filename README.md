@@ -24,9 +24,9 @@ npm run test:e2e   # pruebas de extremo a extremo (compila y levanta sus propios
 
 ## Actualizar el CV
 
-Copia el PDF a `public/cv.pdf` (nombre exacto, en minúsculas) y vuelve a desplegar. Mientras ese archivo no exista, la web no muestra ningún botón de CV.
+El CV va en una carpeta por idioma: `public/cv/es/` para el español y `public/cv/en/` para el inglés. Deja el PDF dentro, con el nombre que quieras, y vuelve a desplegar. Pon solo uno por carpeta: si hay varios, la web usa el primero por orden alfabético. La descarga siempre se llama `CV-Nestor-Espuch.pdf`. Si la carpeta de un idioma no tiene ningún `.pdf`, la web en ese idioma no muestra el botón de CV.
 
-Como este repositorio es público, sube una versión del CV sin teléfono ni dirección.
+El PDF se sube al repositorio: el despliegue compila desde git, así que un CV que no esté en git no llega a la web. Como el repositorio es público, sube una versión sin teléfono ni dirección.
 
 ## Estructura
 

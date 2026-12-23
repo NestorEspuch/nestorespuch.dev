@@ -80,3 +80,7 @@ a {
 .filas > li:first-child {
   border-top: 0;
 }
+
+.filas > li:last-child {
+  border-bottom: 0;
+}

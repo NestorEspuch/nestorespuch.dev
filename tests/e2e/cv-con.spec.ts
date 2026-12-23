@@ -1,13 +1,15 @@
 import { test, expect } from "@playwright/test";
 
+const ruta = "/cv/es/Mi%20CV%202026.pdf";
+
 test("con cv se previsualiza y se descarga", async ({ page }) => {
   await page.goto("/");
   await page.locator("#abrir-cv").click();
   const visor = page.locator("dialog#visor-cv");
   await expect(visor).toBeVisible();
-  await expect(visor.locator("object")).toHaveAttribute("data", /\/cv\.pdf$/);
+  await expect(visor.locator("object")).toHaveAttribute("data", ruta);
   await expect(visor.locator(".barra a[download]")).toHaveAttribute("download", "CV-Nestor-Espuch.pdf");
-  await expect(visor.locator(".barra a[download]")).toHaveAttribute("href", "/cv.pdf");
+  await expect(visor.locator(".barra a[download]")).toHaveAttribute("href", ruta);
   await page.keyboard.press("Escape");
   await expect(visor).toBeHidden();
   await expect(page.locator("#abrir-cv")).toBeFocused();
@@ -41,11 +43,11 @@ test("en móvil táctil el CV abre en pestaña nueva y hay descarga", async ({ b
   const page = await context.newPage();
   await page.goto("/");
   const enlace = page.locator("#abrir-cv");
-  await expect(enlace).toHaveAttribute("href", "/cv.pdf");
+  await expect(enlace).toHaveAttribute("href", ruta);
   await expect(enlace).toHaveAttribute("target", "_blank");
   const [nueva] = await Promise.all([
     context.waitForEvent("page"),
-    context.waitForEvent("request", (r) => r.url().endsWith("/cv.pdf")),
+    context.waitForEvent("request", (r) => r.url().endsWith(ruta)),
     enlace.tap(),
   ]);
   expect(nueva).not.toBe(page);
@@ -54,7 +56,7 @@ test("en móvil táctil el CV abre en pestaña nueva y hay descarga", async ({ b
   const descargar = page.locator("dialog#paleta [role=option]", { hasText: "Descargar CV" });
   await expect(descargar).toBeVisible();
   await expect(descargar).toHaveAttribute("data-descarga", "1");
-  await expect(descargar).toHaveAttribute("data-href", "/cv.pdf");
+  await expect(descargar).toHaveAttribute("data-href", ruta);
   const [d] = await Promise.all([page.waitForEvent("download"), descargar.tap()]);
   expect(d.suggestedFilename()).toBe("CV-Nestor-Espuch.pdf");
   await context.close();

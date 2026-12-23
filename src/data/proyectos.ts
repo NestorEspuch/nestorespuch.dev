@@ -9,6 +9,12 @@ const gh = "https://github.com/NestorEspuch";
 
 export const proyectos: Proyecto[] = [
   {
+    nombre: "nestorespuch.dev",
+    descripcion: "Este portfolio: web estática con un fondo WebGL propio y tests con Vitest y Playwright.",
+    stack: "Astro · TypeScript · WebGL",
+    url: `${gh}/nestorespuch.dev`,
+  },
+  {
     nombre: "webdavsync.koplugin",
     descripcion: "Plugin de KOReader que sincroniza la biblioteca del Kindle con un servidor WebDAV.",
     stack: "Lua",

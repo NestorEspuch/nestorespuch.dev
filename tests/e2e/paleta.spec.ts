@@ -70,7 +70,7 @@ test("sin resultados muestra ayuda", async ({ page }) => {
   await expect(page.locator("dialog#paleta")).toContainText("Nada con ese nombre");
 });
 
-test("los destinos solo incluyen secciones renderizadas y no hay CV sin cv.pdf", async ({ page }) => {
+test("los destinos solo incluyen secciones renderizadas", async ({ page }) => {
   await page.goto("/");
   await page.locator("#abrir-paleta").click();
   const ids = await page.locator("dialog#paleta [role=option]").evaluateAll((els) =>
@@ -79,7 +79,6 @@ test("los destinos solo incluyen secciones renderizadas y no hay CV sin cv.pdf",
   for (const h of ids.filter((h) => h.startsWith("#"))) {
     await expect(page.locator(h)).toHaveCount(1);
   }
-  expect(ids.some((h) => h.includes("cv"))).toBe(false);
 });
 
 test("el atajo alterna: Control+K cierra la paleta abierta y se bloquea el scroll", async ({ page }) => {

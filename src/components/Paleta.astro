@@ -3,10 +3,10 @@ import { sitio } from "../data/sitio";
 
 interface Props {
   secciones: { id: string; nombre: string }[];
-  hayCV: boolean;
+  cv: string | null;
 }
 
-const { secciones, hayCV } = Astro.props;
+const { secciones, cv } = Astro.props;
 
 const destinos = [
   ...secciones.map((s) => ({ nombre: s.nombre, href: `#${s.id}`, externo: false })),
@@ -14,10 +14,10 @@ const destinos = [
   { nombre: "GitHub", href: sitio.github, externo: true },
   { nombre: "LinkedIn", href: sitio.linkedin, externo: true },
   { nombre: "Abrir Spinefy (app)", href: sitio.spinefyApp, externo: true },
-  ...(hayCV
+  ...(cv
     ? [
-        { nombre: "Ver CV", href: "/cv.pdf", externo: false, visor: true },
-        { nombre: "Descargar CV", href: "/cv.pdf", externo: false, descarga: true },
+        { nombre: "Ver CV", href: cv, externo: false, visor: true },
+        { nombre: "Descargar CV", href: cv, externo: false, descarga: true },
       ]
     : []),
 ];

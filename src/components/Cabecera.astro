@@ -2,10 +2,10 @@
 import { sitio } from "../data/sitio";
 
 interface Props {
-  hayCV: boolean;
+  cv: string | null;
 }
 
-const { hayCV } = Astro.props;
+const { cv } = Astro.props;
 ---
 
 <header class="top reticula">
@@ -19,7 +19,7 @@ const { hayCV } = Astro.props;
   </a>
   <nav class="der" aria-label="Principal">
     <a href={`mailto:${sitio.email}`}>Escríbeme</a>
-    {hayCV && <a id="abrir-cv" href="/cv.pdf" target="_blank" rel="noopener">CV</a>}
+    {cv && <a id="abrir-cv" href={cv} target="_blank" rel="noopener">CV</a>}
     <button type="button" id="abrir-paleta" aria-haspopup="dialog" hidden></button>
   </nav>
 </header>

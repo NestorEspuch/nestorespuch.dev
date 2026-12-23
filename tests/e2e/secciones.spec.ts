@@ -36,6 +36,14 @@ test("numeración de secciones correlativa", async ({ page }) => {
   expect(valores).toEqual([2, 3, 4, 5, 6, 7, 8, 9]);
 });
 
+test("quien soy habla de entender el problema y cuidar arquitectura y detalle", async ({ page }) => {
+  await page.goto("/");
+  const texto = (await page.locator("#quien-soy p.declaracion").textContent()) ?? "";
+  expect(texto).toMatch(/^Llevo \+?\d+ años construyendo aplicaciones/);
+  expect(texto).toContain("Me gusta entender el problema antes de escribir código, y cuidar tanto la arquitectura como el detalle.");
+  expect(texto).not.toContain("No espero a que me pidan");
+});
+
 test("quien soy es corto", async ({ page }) => {
   await page.goto("/");
   const texto = (await page.locator("#quien-soy p").first().textContent()) ?? "";

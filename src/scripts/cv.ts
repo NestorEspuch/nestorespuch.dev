@@ -8,7 +8,7 @@ if (visor && objeto) {
 
   const abrir = (desde: HTMLElement | null) => {
     if (esTactil()) {
-      window.open("/cv.pdf", "_blank", "noopener");
+      window.open(objeto.dataset.src, "_blank", "noopener");
       return;
     }
     origen = desde;

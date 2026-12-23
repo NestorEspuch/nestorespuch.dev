@@ -7,9 +7,8 @@ playwright-report/
 dist-cv/
 dist-cv-public/
 dist-cv-cache/
+dist-sin-cv/
+dist-sin-cv-public/
 .env*
-.superpowers/
 .vscode/
 *.log
-CONTENIDO-PENDIENTE.md
-docs/superpowers/

@@ -17,14 +17,14 @@ import VisorCV from "../components/VisorCV.astro";
 import Pie from "../components/Pie.astro";
 import { certificaciones } from "../data/certificaciones";
 import { experiencia } from "../data/experiencia";
-import { hayCV as tieneCV, dirPublic } from "../lib/cv";
+import { buscarCV, dirPublic } from "../lib/cv";
 import { mesesTrabajados } from "../lib/experiencia";
 
 const meses = mesesTrabajados(
   experiencia.flatMap((p) => p.periodos),
   new Date(),
 );
-const hayCV = tieneCV(dirPublic());
+const cv = buscarCV(dirPublic(), "es");
 
 const secciones = ["quien-soy", "experiencia", ...(certificaciones.length > 0 ? ["certificaciones"] : []),
   "spinefy",
@@ -54,9 +54,9 @@ const num = (id: string) => secciones.indexOf(id) + 2;
   description="Portfolio de Néstor Espuch, desarrollador Angular + Spring Boot en Petrer, Alicante."
 >
   <Fondo />
-  <Cabecera hayCV={hayCV} />
-  <Paleta secciones={destinosSecciones} hayCV={hayCV} />
-  <VisorCV hayCV={hayCV} />
+  <Cabecera cv={cv} />
+  <Paleta secciones={destinosSecciones} cv={cv} />
+  <VisorCV cv={cv} />
   <main>
     <Inicio meses={meses} />
     <QuienSoy num={num("quien-soy")} meses={meses} />

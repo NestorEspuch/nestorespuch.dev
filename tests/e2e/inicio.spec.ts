@@ -63,3 +63,69 @@ for (const [ancho, min, max] of [[1440, 46, 50], [390, 34, 38]] as const) {
     expect(alto).toBeLessThanOrEqual(max);
   });
 }
+
+for (const [ancho, alto] of [[360, 740], [375, 667], [393, 852], [412, 915], [820, 1180]] as const) {
+  test(`en pantallas estrechas el nombre ocupa el ancho útil y el bloque queda abajo (${ancho}px)`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const m = await page.evaluate(() => {
+      const rango = document.createRange();
+      rango.selectNodeContents(document.querySelectorAll("h1.nombre span")[1]);
+      const r = rango.getBoundingClientRect();
+      const margen = parseFloat(getComputedStyle(document.querySelector(".reticula")!).paddingLeft);
+      return {
+        izq: r.left,
+        der: r.right,
+        margen,
+        hero: document.getElementById("inicio")!.getBoundingClientRect().height,
+        pie: document.querySelector("#inicio .pie")!.getBoundingClientRect().bottom,
+        relleno: parseFloat(getComputedStyle(document.getElementById("inicio")!).paddingBottom),
+        ancho: document.documentElement.scrollWidth,
+      };
+    });
+    expect(m.ancho).toBe(ancho);
+    expect(m.der).toBeLessThanOrEqual(ancho - m.margen);
+    expect(m.der).toBeGreaterThanOrEqual(ancho - m.margen - 8);
+    expect(m.izq).toBeGreaterThanOrEqual(m.margen - 8);
+    expect(m.hero).toBeGreaterThanOrEqual(alto - 1);
+    expect(Math.abs(m.pie + m.relleno - m.hero)).toBeLessThan(2);
+  });
+}
+
+test("en móvil Angular + Spring Boot es algo mayor que antes", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto("/");
+  expect(await page.locator("#inicio .stack").evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(24);
+});
+
+test("en escritorio el inicio sigue ocupando toda la pantalla", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  expect(await page.locator("#inicio").evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(900);
+});
+
+for (const ancho of [1024, 1440]) {
+  test(`en escritorio Angular + Spring Boot va en la columna izquierda, alineado con el nombre (${ancho}px)`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 900 });
+    await page.goto("/");
+    const margen = await page.locator("#inicio .reticula").evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft));
+    const stack = (await page.locator("#inicio .stack").boundingBox())!;
+    const desliza = (await page.locator("#inicio .desliza").boundingBox())!;
+    expect(Math.abs(stack.x - margen)).toBeLessThan(1);
+    expect(desliza.x).toBeGreaterThan(stack.x);
+    expect(desliza.x + desliza.width).toBeLessThanOrEqual(stack.x + stack.width + 1);
+    expect(Math.abs(desliza.y + desliza.height - (stack.y + stack.height))).toBeLessThan(8);
+  });
+}
+
+test("en móvil (Desliza) baja a la fila de +3 años y no se repite junto al stack", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto("/");
+  await expect(page.locator("#inicio .desliza")).toBeHidden();
+  const abajo = (await page.locator("#inicio .desliza-abajo").boundingBox())!;
+  const anios = (await page.locator("#inicio .ultima").boundingBox())!;
+  const stack = (await page.locator("#inicio .stack").boundingBox())!;
+  expect(abajo.y).toBeGreaterThan(stack.y + stack.height);
+  expect(Math.abs(abajo.y + abajo.height - (anios.y + anios.height))).toBeLessThan(8);
+});

@@ -1,6 +1,8 @@
 {
   "name": "Néstor Espuch",
   "short_name": "Néstor Espuch",
+  "lang": "es",
+  "start_url": "/",
   "icons": [
     {
       "src": "/icon-192.png",

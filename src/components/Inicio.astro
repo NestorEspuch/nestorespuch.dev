@@ -14,8 +14,8 @@ const { meses } = Astro.props;
     <canvas id="arena" aria-hidden="true" hidden></canvas>
   </div>
   <div class="reticula pie">
-    <p class="tenue">(Desliza)</p>
-    <p class="stack">Angular + Spring Boot</p>
+    <p class="stack">Angular + Spring Boot <span class="desliza tenue">(Desliza)</span></p>
+    <p class="desliza-abajo tenue" aria-hidden="true">(Desliza)</p>
     <div class="ultima">
       <Anios meses={meses} />
       <span class="tenue">/01</span>
@@ -29,6 +29,7 @@ const { meses } = Astro.props;
 
 <style>
   .hero {
+    min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -55,6 +56,14 @@ const { meses } = Astro.props;
     left: 0;
     pointer-events: none;
   }
+  @media (forced-colors: active), print {
+    .nombre.arena-activa {
+      color: inherit;
+    }
+    #arena {
+      display: none;
+    }
+  }
   .nombre:focus:not(:focus-visible) {
     outline: none;
   }
@@ -70,25 +79,45 @@ const { meses } = Astro.props;
     color: var(--niebla-3);
   }
   .stack {
-    grid-column: span 2;
+    grid-column: 1 / span 2;
+    grid-row: 1;
     font-size: clamp(20px, 2.2vw, 32px);
     font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.1;
   }
+  .desliza {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0;
+    margin-left: 0.5em;
+    white-space: nowrap;
+  }
+  .desliza-abajo {
+    display: none;
+  }
   .ultima {
+    grid-column: -2 / -1;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
   }
   @media (max-width: 820px) {
     .nombre {
-      font-size: 21.5vw;
+      font-size: calc((100vw - 2 * var(--m)) / 3.53);
     }
     .stack {
+      font-size: 24px;
+      grid-row: auto;
       grid-column: 1 / -1;
       order: -1;
       margin-bottom: 14px;
+    }
+    .desliza {
+      display: none;
+    }
+    .desliza-abajo {
+      display: block;
     }
   }
 </style>
