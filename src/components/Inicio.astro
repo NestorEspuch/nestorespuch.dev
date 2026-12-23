@@ -1,5 +1,6 @@
 ---
 import Anios from "./Anios.astro";
+import Rotulo from "./Rotulo.astro";
 import { t, type Idioma } from "../i18n";
 
 interface Props {
@@ -12,10 +13,7 @@ const desliza = t(idioma).inicio.desliza;
 ---
 
 <section class="hero" id="inicio">
-  <div class="nombre-caja">
-    <h1 class="nombre" tabindex="-1"><span>Néstor</span> <span>Espuch;</span></h1>
-    <canvas id="arena" aria-hidden="true" hidden></canvas>
-  </div>
+  <Rotulo><span>Néstor</span> <span data-fin=";">Espuch</span></Rotulo>
   <div class="reticula pie">
     <p class="stack">Angular + Spring Boot <span class="desliza tenue">{desliza}</span></p>
     <p class="desliza-abajo tenue" aria-hidden="true">{desliza}</p>
@@ -26,10 +24,6 @@ const desliza = t(idioma).inicio.desliza;
   </div>
 </section>
 
-<script>
-  import "../scripts/arena";
-</script>
-
 <style>
   .hero {
     min-height: 100vh;
@@ -38,40 +32,6 @@ const desliza = t(idioma).inicio.desliza;
     flex-direction: column;
     justify-content: flex-end;
     padding-bottom: var(--m);
-  }
-  .nombre {
-    font-size: clamp(64px, 15.4vw, 260px);
-    font-weight: 600;
-    line-height: 0.84;
-    letter-spacing: -0.04em;
-    padding: 0 calc(var(--m) - 0.03em);
-    cursor: default;
-  }
-  .nombre-caja {
-    position: relative;
-    margin-bottom: clamp(24px, 5vh, 56px);
-  }
-  .nombre.arena-activa {
-    color: transparent;
-  }
-  #arena {
-    position: absolute;
-    left: 0;
-    pointer-events: none;
-  }
-  @media (forced-colors: active), print {
-    .nombre.arena-activa {
-      color: inherit;
-    }
-    #arena {
-      display: none;
-    }
-  }
-  .nombre:focus:not(:focus-visible) {
-    outline: none;
-  }
-  .nombre span {
-    display: block;
   }
   .pie {
     font-size: 15px;
@@ -106,9 +66,6 @@ const desliza = t(idioma).inicio.desliza;
     align-items: baseline;
   }
   @media (max-width: 820px) {
-    .nombre {
-      font-size: calc((100vw - 2 * var(--m)) / 3.53);
-    }
     .stack {
       font-size: 24px;
       grid-row: auto;

@@ -1,0 +1,54 @@
+<div class="nombre-caja">
+  <h1 class="nombre" tabindex="-1"><slot /></h1>
+  <canvas id="arena" aria-hidden="true" hidden></canvas>
+</div>
+
+<script>
+  import "../scripts/arena";
+</script>
+
+<style>
+  .nombre {
+    font-size: clamp(64px, 15.4vw, 260px);
+    font-weight: 600;
+    line-height: 0.84;
+    letter-spacing: -0.04em;
+    padding: 0 calc(var(--m) - 0.03em);
+    cursor: default;
+  }
+  .nombre-caja {
+    position: relative;
+    margin-bottom: clamp(24px, 5vh, 56px);
+  }
+  .nombre.arena-activa {
+    color: transparent;
+  }
+  #arena {
+    position: absolute;
+    left: 0;
+    pointer-events: none;
+  }
+  @media (forced-colors: active), print {
+    .nombre.arena-activa {
+      color: inherit;
+    }
+    #arena {
+      display: none;
+    }
+  }
+  .nombre:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .nombre :global(span) {
+    display: block;
+    width: fit-content;
+  }
+  .nombre :global([data-fin])::after {
+    content: attr(data-fin);
+  }
+  @media (max-width: 820px) {
+    .nombre {
+      font-size: calc((100vw - 2 * var(--m)) / 3.53);
+    }
+  }
+</style>

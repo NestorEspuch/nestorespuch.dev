@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import Fondo from "../components/Fondo.astro";
+import Rotulo from "../components/Rotulo.astro";
+import Marca from "../components/Marca.astro";
+import { sitio } from "../data/sitio";
+import { t } from "../i18n";
+
+const es = t("es").noEncontrada;
+const en = t("en").noEncontrada;
+---
+
+<Base idioma="es" titulo={es.titulo} indexable={false}>
+  <Fondo />
+  <header class="top reticula">
+    <Marca href="/" etiqueta={`${sitio.nombre}, ${t("es").cabecera.inicio}`} />
+  </header>
+  <main>
+    <section class="hero" id="inicio">
+      <Rotulo>404</Rotulo>
+      <div class="reticula pie">
+        <div class="aviso">
+          <p>{es.frase}</p>
+          <p class="tenue" lang="en">{en.frase}</p>
+        </div>
+        <div class="ultima">
+          <a href="/">{es.volver}</a>
+          <a href="/en/" lang="en" hreflang="en">{en.volver}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .top {
+    position: absolute;
+    inset: 0 0 auto;
+    padding-top: max(var(--m), env(safe-area-inset-top));
+  }
+  .hero {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: var(--m);
+  }
+  .pie {
+    font-size: 15px;
+    line-height: 1.35;
+    align-items: end;
+    row-gap: 24px;
+  }
+  .tenue {
+    color: var(--niebla-3);
+  }
+  .aviso {
+    grid-column: 1 / span 2;
+    font-size: clamp(20px, 2.2vw, 32px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .ultima {
+    grid-column: -2 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ultima a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: var(--niebla-3);
+  }
+  .ultima a:hover {
+    text-decoration-color: var(--niebla);
+  }
+  @media (max-width: 820px) {
+    .aviso,
+    .ultima {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

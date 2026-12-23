@@ -246,23 +246,31 @@ function iniciar(): void {
     let abajo = -Infinity;
     const rango = document.createRange();
     const nodos = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+    const pintar = (ch: string, x: number, y: number, ancho: number, altura: number) => {
+      if (!texto) return;
+      texto.fillText(ch, x, y + texto.measureText(ch).fontBoundingBoxAscent);
+      izq = Math.min(izq, x);
+      der = Math.max(der, x + ancho);
+      arriba = Math.min(arriba, y);
+      abajo = Math.max(abajo, y + altura);
+    };
     for (let n = nodos.nextNode(); n; n = nodos.nextNode()) {
       const valor = n.nodeValue ?? "";
       let i = 0;
+      let ultimo: DOMRect | null = null;
       for (const ch of valor) {
         const fin = i + ch.length;
         if (ch.trim()) {
           rango.setStart(n, i);
           rango.setEnd(n, fin);
-          const r = rango.getBoundingClientRect();
-          const ascent = texto.measureText(ch).fontBoundingBoxAscent;
-          texto.fillText(ch, r.left - origenX, r.top - origenY + ascent);
-          izq = Math.min(izq, r.left - origenX);
-          der = Math.max(der, r.right - origenX);
-          arriba = Math.min(arriba, r.top - origenY);
-          abajo = Math.max(abajo, r.bottom - origenY);
+          ultimo = rango.getBoundingClientRect();
+          pintar(ch, ultimo.left - origenX, ultimo.top - origenY, ultimo.width, ultimo.height);
         }
         i = fin;
+      }
+      const cola = n.parentElement?.dataset.fin;
+      if (cola && ultimo && n === n.parentElement?.lastChild) {
+        pintar(cola, ultimo.right - origenX, ultimo.top - origenY, texto.measureText(cola).width, ultimo.height);
       }
     }
     if (der > izq) {

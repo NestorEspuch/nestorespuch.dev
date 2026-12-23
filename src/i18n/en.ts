@@ -228,4 +228,9 @@ export const en: Textos = {
     o: "or",
     descargalo: "download it",
   },
+  noEncontrada: {
+    titulo: "Page not found — Néstor Espuch",
+    frase: "This page doesn't exist.",
+    volver: "Back to home",
+  },
 };

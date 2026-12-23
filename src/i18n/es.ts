@@ -226,6 +226,11 @@ export const es = {
     o: "o",
     descargalo: "descárgalo",
   },
+  noEncontrada: {
+    titulo: "Página no encontrada — Néstor Espuch",
+    frase: "Esta página no existe.",
+    volver: "Volver al inicio",
+  },
 };
 
 export type Textos = typeof es;

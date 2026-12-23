@@ -10,8 +10,9 @@ const meses = mesesTrabajados(
 test("el inicio muestra nombre, stack y años", async ({ page }) => {
   await page.goto("/");
   const h1 = page.locator("h1");
-  await expect(h1).toContainText("Néstor");
-  await expect(h1).toContainText("Espuch;");
+  await expect(h1).toHaveText("Néstor Espuch");
+  const cola = await h1.locator("[data-fin]").evaluate((el) => getComputedStyle(el, "::after").content);
+  expect(cola).toBe('";"');
   await expect(page.getByText("Angular + Spring Boot").first()).toBeVisible();
   await expect(page.locator("#anios")).toHaveText(textoAnios(meses));
 });
@@ -70,9 +71,7 @@ for (const [ancho, alto] of [[360, 740], [375, 667], [393, 852], [412, 915], [82
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     const m = await page.evaluate(() => {
-      const rango = document.createRange();
-      rango.selectNodeContents(document.querySelectorAll("h1.nombre span")[1]);
-      const r = rango.getBoundingClientRect();
+      const r = document.querySelectorAll("h1.nombre span")[1].getBoundingClientRect();
       const margen = parseFloat(getComputedStyle(document.querySelector(".reticula")!).paddingLeft);
       return {
         izq: r.left,
