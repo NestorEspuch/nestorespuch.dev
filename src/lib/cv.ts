@@ -1,7 +1,9 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-export type Idioma = "es" | "en";
+import type { Idioma } from "../i18n/idioma";
+
+export type { Idioma };
 
 export function buscarCV(dirPublic: string, idioma: Idioma): string | null {
   try {

@@ -1,15 +1,19 @@
 ---
 import { sitio } from "../data/sitio";
+import { t, otroIdioma, rutaInicio, type Idioma } from "../i18n";
 
 interface Props {
   cv: string | null;
+  idioma: Idioma;
 }
 
-const { cv } = Astro.props;
+const { cv, idioma } = Astro.props;
+const tx = t(idioma).cabecera;
+const otro = otroIdioma(idioma);
 ---
 
 <header class="top reticula">
-  <a class="marca" href="#inicio" aria-label={`${sitio.nombre}, inicio`}>
+  <a class="marca" href="#inicio" aria-label={`${sitio.nombre}, ${tx.inicio}`}>
     <svg viewBox="40 38 176 170" aria-hidden="true" focusable="false">
       <path d="M40 174 V128 A86 86 0 0 1 212 128 V188 L192 208 V128 A66 66 0 0 0 60 128 V174 Z" />
       <path d="M172 128 A46 46 0 1 0 164.14 153.72 L147.55 142.54 A26 26 0 1 1 152 128 Z" />
@@ -17,14 +21,16 @@ const { cv } = Astro.props;
       <path d="M188 52 A14 14 0 1 0 216 52 A14 14 0 1 0 188 52 Z" />
     </svg>
   </a>
-  <nav class="der" aria-label="Principal">
-    <a href={`mailto:${sitio.email}`}>Escríbeme</a>
-    {cv && <a id="abrir-cv" href={cv} target="_blank" rel="noopener">CV</a>}
+  <nav class="der" aria-label={tx.navegacion}>
+    <a href={`mailto:${sitio.email}`}>{tx.escribeme}</a>
+    {cv && <a id="abrir-cv" href={cv} target="_blank" rel="noopener">{tx.cv}</a>}
+    <a class="idioma" data-idioma={otro} href={rutaInicio(otro)} hreflang={otro} lang={otro} aria-label={tx.cambioEtiqueta}>{tx.cambio}</a>
     <button type="button" id="abrir-paleta" aria-haspopup="dialog" hidden></button>
   </nav>
 </header>
 
 <script>
+  import "../scripts/idioma";
   const cab = document.querySelector<HTMLElement>("header.top");
   const marcar = () => cab?.classList.toggle("difuso", scrollY > 24);
   addEventListener("scroll", marcar, { passive: true });

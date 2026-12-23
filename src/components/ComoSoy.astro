@@ -1,15 +1,17 @@
 ---
 import CabeceraSeccion from "./CabeceraSeccion.astro";
-import { personal } from "../data/personal";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
-const { num } = Astro.props;
+const { num, idioma } = Astro.props;
+const personal = t(idioma).comoSoy;
 ---
 
 <section id="como-soy" aria-labelledby="t-como-soy">
-  <CabeceraSeccion {num} titulo="Cómo soy" frase={personal.frase} id="t-como-soy" />
+  <CabeceraSeccion {num} titulo={personal.titulo} frase={personal.frase} id="t-como-soy" />
   <p class="declaracion" data-revelado>{personal.texto}</p>
 </section>
 

@@ -1,12 +1,14 @@
 ---
 import CabeceraSeccion from "./CabeceraSeccion.astro";
-import { estaWeb } from "../data/estaWeb";
+import { t, type Idioma } from "../i18n";
 import { sitio } from "../data/sitio";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
-const { num } = Astro.props;
+const { num, idioma } = Astro.props;
+const estaWeb = t(idioma).estaWeb;
 ---
 
 <section id="esta-web" aria-labelledby="t-esta-web">

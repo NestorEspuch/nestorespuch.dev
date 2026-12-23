@@ -1,6 +1,7 @@
 import { etiquetaAtajo } from "../lib/atajo";
 import { filtrarDestinos } from "../lib/filtro";
 import { esTactil } from "../lib/tactil";
+import { recordarIdioma } from "./idioma";
 
 const boton = document.getElementById("abrir-paleta") as HTMLButtonElement | null;
 const dialogo = document.getElementById("paleta") as HTMLDialogElement | null;
@@ -8,9 +9,9 @@ const entrada = document.getElementById("paleta-q") as HTMLInputElement | null;
 const vacio = document.getElementById("paleta-vacio");
 
 if (boton && dialogo && entrada && vacio) {
-  const etiqueta = etiquetaAtajo(navigator.platform, esTactil());
+  const etiqueta = etiquetaAtajo(navigator.platform, esTactil(), dialogo.dataset.irA);
   boton.textContent = etiqueta;
-  boton.setAttribute("aria-label", `Abrir paleta de comandos (${etiqueta})`);
+  boton.setAttribute("aria-label", `${dialogo.dataset.abrir} (${etiqueta})`);
   boton.hidden = false;
 
   const opciones = [...dialogo.querySelectorAll<HTMLElement>("[role=option]")].map((el) => ({
@@ -55,6 +56,7 @@ if (boton && dialogo && entrada && vacio) {
     const href = el.dataset.href!;
     destino = href.startsWith("#") ? document.querySelector<HTMLElement>(`${href} :is(h1, h2)`) : null;
     dialogo.close();
+    if (el.dataset.idioma) recordarIdioma(el.dataset.idioma);
     if (el.dataset.descarga) {
       const a = document.createElement("a");
       a.href = href;

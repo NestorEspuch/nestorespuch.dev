@@ -1,16 +1,18 @@
 ---
 import CabeceraSeccion from "./CabeceraSeccion.astro";
-import { ia } from "../data/ia";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
-const { num } = Astro.props;
-const filas = [{ que: ia.herramientas.titulo, como: ia.herramientas.texto }, ...ia.filas];
+const { num, idioma } = Astro.props;
+const ia = t(idioma).ia;
+const filas = ia.filas;
 ---
 
 <section id="ia" aria-labelledby="t-ia">
-  <CabeceraSeccion {num} titulo="IA en mi día a día" frase="Qué uso, qué he construido y dónde va dentro de mis productos." id="t-ia" />
+  <CabeceraSeccion {num} titulo={ia.titulo} frase={ia.frase} id="t-ia" />
   <ul class="filas">
     {
       filas.map((f) => (

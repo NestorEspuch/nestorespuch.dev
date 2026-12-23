@@ -1,0 +1,66 @@
+---
+import Base from "../layouts/Base.astro";
+import { t, type Idioma } from "../i18n";
+import Fondo from "./Fondo.astro";
+import Cabecera from "./Cabecera.astro";
+import Inicio from "./Inicio.astro";
+import QuienSoy from "./QuienSoy.astro";
+import Experiencia from "./Experiencia.astro";
+import Certificaciones from "./Certificaciones.astro";
+import Spinefy from "./Spinefy.astro";
+import IA from "./IA.astro";
+import Proyectos from "./Proyectos.astro";
+import ComoSoy from "./ComoSoy.astro";
+import EstaWeb from "./EstaWeb.astro";
+import Contacto from "./Contacto.astro";
+import Paleta from "./Paleta.astro";
+import VisorCV from "./VisorCV.astro";
+import Pie from "./Pie.astro";
+import { certificaciones } from "../data/certificaciones";
+import { experiencia } from "../data/experiencia";
+import { buscarCV, dirPublic } from "../lib/cv";
+import { mesesTrabajados } from "../lib/experiencia";
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const tx = t(idioma);
+const meses = mesesTrabajados(
+  experiencia.flatMap((p) => p.periodos),
+  new Date(),
+);
+const cv = buscarCV(dirPublic(), idioma);
+
+const secciones = ["quien-soy", "experiencia", ...(certificaciones.length > 0 ? ["certificaciones"] : []),
+  "spinefy",
+  "ia",
+  "proyectos",
+  "como-soy",
+  "esta-web",
+  "contacto",
+];
+const destinosSecciones = [{ id: "inicio", nombre: tx.secciones.inicio }, ...secciones.map((id) => ({ id, nombre: tx.secciones[id as keyof typeof tx.secciones] }))];
+const num = (id: string) => secciones.indexOf(id) + 2;
+---
+
+<Base idioma={idioma}>
+  <Fondo />
+  <Cabecera idioma={idioma} cv={cv} />
+  <Paleta idioma={idioma} secciones={destinosSecciones} cv={cv} />
+  <VisorCV idioma={idioma} cv={cv} />
+  <main>
+    <Inicio idioma={idioma} meses={meses} />
+    <QuienSoy idioma={idioma} num={num("quien-soy")} meses={meses} />
+    <Experiencia idioma={idioma} num={num("experiencia")} />
+    <Certificaciones idioma={idioma} num={num("certificaciones")} />
+    <Spinefy idioma={idioma} num={num("spinefy")} />
+    <IA idioma={idioma} num={num("ia")} />
+    <Proyectos idioma={idioma} num={num("proyectos")} />
+    <ComoSoy idioma={idioma} num={num("como-soy")} />
+    <EstaWeb idioma={idioma} num={num("esta-web")} />
+    <Contacto idioma={idioma} num={num("contacto")} />
+  </main>
+  <Pie />
+</Base>

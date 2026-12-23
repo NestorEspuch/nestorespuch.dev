@@ -73,3 +73,11 @@ test("el visor del CV bloquea el scroll de la página y lo libera al cerrar", as
   await expect(page.locator("dialog#visor-cv")).toBeHidden();
   expect(await overflow()).not.toBe("hidden");
 });
+
+test("con CV solo en español, la versión inglesa no ofrece CV", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#abrir-cv")).toHaveCount(1);
+  await page.goto("/en/");
+  await expect(page.locator("#abrir-cv")).toHaveCount(0);
+  await expect(page.locator("#visor-cv")).toHaveCount(0);
+});

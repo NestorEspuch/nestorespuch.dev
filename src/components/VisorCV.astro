@@ -1,24 +1,28 @@
 ---
+import { t, type Idioma } from "../i18n";
+
 interface Props {
   cv: string | null;
+  idioma: Idioma;
 }
-const { cv } = Astro.props;
+const { cv, idioma } = Astro.props;
+const tx = t(idioma).visorCV;
 ---
 
 {
   cv && (
     <dialog id="visor-cv" aria-labelledby="visor-cv-titulo">
       <div class="barra">
-        <h2 id="visor-cv-titulo">Mi CV</h2>
-        <a href={cv} download="CV-Nestor-Espuch.pdf">Descargar</a>
+        <h2 id="visor-cv-titulo">{tx.titulo}</h2>
+        <a href={cv} download="CV-Nestor-Espuch.pdf">{tx.descargar}</a>
         <form method="dialog">
-          <button type="submit" class="cerrar">Cerrar</button>
+          <button type="submit" class="cerrar">{tx.cerrar}</button>
         </form>
       </div>
-      <object type="application/pdf" data-src={cv} aria-label="Vista previa del CV">
+      <object type="application/pdf" data-src={cv} aria-label={tx.vista}>
         <p>
-          Tu navegador no puede mostrar el PDF aquí. <a href={cv} target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a> o
-          <a href={cv} download="CV-Nestor-Espuch.pdf">descárgalo</a>.
+          {tx.sinVisor} <a href={cv} target="_blank" rel="noopener">{tx.pestana}</a> {tx.o}
+          <a href={cv} download="CV-Nestor-Espuch.pdf">{tx.descargalo}</a>.
         </p>
       </object>
     </dialog>

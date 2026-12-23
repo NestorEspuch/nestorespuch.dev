@@ -1,18 +1,21 @@
 ---
 import CabeceraSeccion from "./CabeceraSeccion.astro";
 import { certificaciones } from "../data/certificaciones";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
 
-const { num } = Astro.props;
+const { num, idioma } = Astro.props;
+const tx = t(idioma).certificaciones;
 ---
 
 {
   certificaciones.length > 0 && (
     <section id="certificaciones" aria-labelledby="t-certificaciones">
-      <CabeceraSeccion {num} titulo="Certificaciones" frase="Lo que he acreditado." id="t-certificaciones" />
+      <CabeceraSeccion {num} titulo={tx.titulo} frase={tx.frase} id="t-certificaciones" />
       <ul class="filas">
         {certificaciones.map((c) => (
           <li class="reticula fila">

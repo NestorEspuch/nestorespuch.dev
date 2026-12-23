@@ -1,16 +1,18 @@
 ---
 import { textoAnios, textoMeses } from "../lib/experiencia";
+import type { Idioma } from "../i18n";
 
 interface Props {
   meses: number;
+  idioma: Idioma;
 }
 
-const { meses } = Astro.props;
+const { meses, idioma } = Astro.props;
 ---
 
 <span class="anios">
-  <button type="button" id="anios" aria-describedby="anios-tip">{textoAnios(meses)}</button>
-  <span role="tooltip" id="anios-tip">{textoMeses(meses)}</span>
+  <button type="button" id="anios" aria-describedby="anios-tip">{textoAnios(meses, idioma)}</button>
+  <span role="tooltip" id="anios-tip">{textoMeses(meses, idioma)}</span>
 </span>
 
 <script>

@@ -1,15 +1,18 @@
 ---
 import CabeceraSeccion from "./CabeceraSeccion.astro";
 import { sitio } from "../data/sitio";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
-const { num } = Astro.props;
+const { num, idioma } = Astro.props;
+const tx = t(idioma).contacto;
 ---
 
 <section id="contacto" aria-labelledby="t-contacto">
-  <CabeceraSeccion {num} titulo="Contacto" frase="Escríbeme y te respondo." id="t-contacto" />
+  <CabeceraSeccion {num} titulo={tx.titulo} frase={tx.frase} id="t-contacto" />
   <div class="reticula cuerpo">
     <p class="email"><a href={`mailto:${sitio.email}`}>{sitio.email}</a></p>
     <p class="redes">

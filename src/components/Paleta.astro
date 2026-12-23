@@ -1,29 +1,34 @@
 ---
 import { sitio } from "../data/sitio";
+import { t, otroIdioma, rutaInicio, type Idioma } from "../i18n";
 
 interface Props {
   secciones: { id: string; nombre: string }[];
   cv: string | null;
+  idioma: Idioma;
 }
 
-const { secciones, cv } = Astro.props;
+const { secciones, cv, idioma } = Astro.props;
+const tx = t(idioma).paleta;
+const otro = otroIdioma(idioma);
 
 const destinos = [
   ...secciones.map((s) => ({ nombre: s.nombre, href: `#${s.id}`, externo: false })),
-  { nombre: "Escríbeme", href: `mailto:${sitio.email}`, externo: false },
+  { nombre: tx.escribeme, href: `mailto:${sitio.email}`, externo: false },
   { nombre: "GitHub", href: sitio.github, externo: true },
   { nombre: "LinkedIn", href: sitio.linkedin, externo: true },
-  { nombre: "Abrir Spinefy (app)", href: sitio.spinefyApp, externo: true },
+  { nombre: tx.spinefy, href: sitio.spinefyApp, externo: true },
+  { nombre: tx.cambio, href: rutaInicio(otro), externo: false, lang: otro },
   ...(cv
     ? [
-        { nombre: "Ver CV", href: cv, externo: false, visor: true },
-        { nombre: "Descargar CV", href: cv, externo: false, descarga: true },
+        { nombre: tx.verCV, href: cv, externo: false, visor: true },
+        { nombre: tx.descargarCV, href: cv, externo: false, descarga: true },
       ]
     : []),
 ];
 ---
 
-<dialog id="paleta" aria-label="Ir a…">
+<dialog id="paleta" aria-label={tx.titulo} data-ir-a={tx.titulo} data-abrir={tx.abrir}>
   <form method="dialog" class="caja">
     <input
       type="text"
@@ -32,12 +37,12 @@ const destinos = [
       aria-expanded="true"
       aria-controls="paleta-lista"
       aria-autocomplete="list"
-      aria-label="Buscar destino"
-      placeholder="Ir a…"
+      aria-label={tx.buscar}
+      placeholder={tx.titulo}
       autocomplete="off"
       spellcheck="false"
     />
-    <ul id="paleta-lista" role="listbox" aria-label="Destinos">
+    <ul id="paleta-lista" role="listbox" aria-label={tx.destinos}>
       {
         destinos.map((d, i) => (
           <li
@@ -47,6 +52,8 @@ const destinos = [
             data-externo={d.externo ? "1" : undefined}
             data-visor={"visor" in d ? "1" : undefined}
             data-descarga={"descarga" in d ? "1" : undefined}
+            lang={"lang" in d ? d.lang : undefined}
+            data-idioma={"lang" in d ? d.lang : undefined}
             aria-selected="false"
           >
             {d.nombre}
@@ -54,8 +61,8 @@ const destinos = [
         ))
       }
     </ul>
-    <p id="paleta-vacio" hidden>Nada con ese nombre. Prueba con otra palabra.</p>
-    <button type="submit" class="cerrar">Cerrar</button>
+    <p id="paleta-vacio" hidden>{tx.vacio}</p>
+    <button type="submit" class="cerrar">{tx.cerrar}</button>
   </form>
 </dialog>
 

@@ -3,25 +3,29 @@ import CabeceraSeccion from "./CabeceraSeccion.astro";
 import FilaRepo from "./FilaRepo.astro";
 import { proyectos } from "../data/proyectos";
 import { sitio } from "../data/sitio";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   num: number;
+  idioma: Idioma;
 }
-const { num } = Astro.props;
-const inicial = proyectos.slice(0, 3);
+const { num, idioma } = Astro.props;
+const tx = t(idioma).proyectos;
+const lista = proyectos.map((p) => ({ ...p, descripcion: tx.descripciones[p.nombre as keyof typeof tx.descripciones] }));
+const inicial = lista.slice(0, 3);
 ---
 
 <section id="proyectos" aria-labelledby="t-proyectos">
-  <CabeceraSeccion {num} titulo="Más proyectos" frase="Cosas pequeñas que he hecho por gusto o por necesidad." id="t-proyectos" />
+  <CabeceraSeccion {num} titulo={tx.titulo} frase={tx.frase} id="t-proyectos" />
   <ul class="filas" id="lista-repos" aria-live="polite">
     {inicial.map((p) => <FilaRepo {...p} />)}
   </ul>
   <p class="acciones reticula">
-    <button type="button" id="otros" hidden>Enséñame otros</button>
-    <a class="todo" href={sitio.github} target="_blank" rel="noopener noreferrer">Todo en GitHub</a>
+    <button type="button" id="otros" hidden>{tx.otros}</button>
+    <a class="todo" href={sitio.github} target="_blank" rel="noopener noreferrer">{tx.todo}</a>
   </p>
   <template id="plantilla-repo"><FilaRepo /></template>
-  <script type="application/json" id="datos-repos" set:html={JSON.stringify(proyectos).replace(/</g, "\\u003c")} />
+  <script type="application/json" id="datos-repos" set:html={JSON.stringify(lista).replace(/</g, "\\u003c")} />
 </section>
 
 <script>

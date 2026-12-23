@@ -1,4 +1,4 @@
-export function etiquetaAtajo(plataforma: string, tactil: boolean): "⌘K" | "Ctrl K" | "Ir a…" {
-  if (tactil) return "Ir a…";
+export function etiquetaAtajo(plataforma: string, tactil: boolean, irA = "Ir a…"): string {
+  if (tactil) return irA;
   return /mac/i.test(plataforma) ? "⌘K" : "Ctrl K";
 }

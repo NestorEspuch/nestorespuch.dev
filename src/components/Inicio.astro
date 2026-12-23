@@ -1,11 +1,14 @@
 ---
 import Anios from "./Anios.astro";
+import { t, type Idioma } from "../i18n";
 
 interface Props {
   meses: number;
+  idioma: Idioma;
 }
 
-const { meses } = Astro.props;
+const { meses, idioma } = Astro.props;
+const desliza = t(idioma).inicio.desliza;
 ---
 
 <section class="hero" id="inicio">
@@ -14,10 +17,10 @@ const { meses } = Astro.props;
     <canvas id="arena" aria-hidden="true" hidden></canvas>
   </div>
   <div class="reticula pie">
-    <p class="stack">Angular + Spring Boot <span class="desliza tenue">(Desliza)</span></p>
-    <p class="desliza-abajo tenue" aria-hidden="true">(Desliza)</p>
+    <p class="stack">Angular + Spring Boot <span class="desliza tenue">{desliza}</span></p>
+    <p class="desliza-abajo tenue" aria-hidden="true">{desliza}</p>
     <div class="ultima">
-      <Anios meses={meses} />
+      <Anios meses={meses} idioma={idioma} />
       <span class="tenue">/01</span>
     </div>
   </div>

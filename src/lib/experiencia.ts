@@ -1,3 +1,5 @@
+import { t, type Idioma } from "../i18n";
+
 export type Periodo = { inicio: string; fin: string | null };
 
 const indiceMes = (ym: string): number => {
@@ -21,12 +23,14 @@ export function mesesTrabajados(periodos: Periodo[], hoy: Date): number {
   return total;
 }
 
-export function textoAnios(meses: number): string {
+export function textoAnios(meses: number, idioma: Idioma = "es"): string {
+  const a = t(idioma).anios;
   const n = Math.floor(meses / 12);
-  if (n < 1) return "menos de 1 año";
-  return `+${n} ${n === 1 ? "año" : "años"}`;
+  if (n < 1) return a.menos;
+  return `+${n} ${n === 1 ? a.uno : a.varios}`;
 }
 
-export function textoMeses(meses: number): string {
-  return `${meses} ${meses === 1 ? "mes" : "meses"} de experiencia`;
+export function textoMeses(meses: number, idioma: Idioma = "es"): string {
+  const a = t(idioma).anios;
+  return `${meses} ${meses === 1 ? a.mes : a.meses} ${a.experiencia}`;
 }
