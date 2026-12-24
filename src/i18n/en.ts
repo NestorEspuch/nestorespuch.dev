@@ -53,7 +53,7 @@ export const en: Textos = {
     formacion: { titulo: "Higher National Diploma in Web Application Development" },
     puestos: {
       "ntt-actual": {
-        rol: "Angular + Spring Boot Developer",
+        rol: "Full-Stack Angular + Spring\u00a0Boot Developer",
         lugar: "Alicante · Remote",
         resumen: "End-to-end features with Angular and Spring Boot, in a Scrum team.",
         detalle: [
@@ -61,38 +61,38 @@ export const en: Textos = {
           "I design and consume REST APIs between frontend and backend.",
           "I review and approve merge requests in Git.",
           "I take part in the technical analysis of tasks and in choosing solutions and libraries.",
-          "I work with WSL2 and Scrum: planning, dailies and retros.",
+          "I work in Scrum: planning, dailies and retros.",
           "I use Docker to keep development environments consistent.",
         ],
       },
       gestem: {
-        rol: "Angular + Spring Boot Developer",
+        rol: "Full-Stack Angular + Spring\u00a0Boot Developer",
         lugar: "Novelda · On-site",
         resumen: "New features in Angular and Spring Boot, and PostgreSQL performance.",
         detalle: [
           "Built and shipped new features in Angular and Spring Boot.",
           "Created and consumed REST APIs between frontend and backend.",
           "Improved PostgreSQL performance with advanced SQL queries and indexes.",
-          "Worked with Git as a team, Scrum and Docker.",
+          "Worked in a team with Git, Scrum and Docker.",
         ],
       },
       tich: {
-        rol: "Angular and Node.js Developer",
+        rol: "Full-Stack Angular + Node.js Developer",
         lugar: "Alicante · Hybrid",
         resumen: "Frontend in Angular, backend in Node.js and Spring Boot, and SQL databases.",
         detalle: [
           "Built and maintained features in Angular, Node.js and Spring Boot.",
           "Optimised queries and performance in SQL databases.",
-          "Fixed critical issues through in-depth debugging.",
+          "Debugged and fixed critical issues.",
           "Built reusable components and a modular frontend architecture.",
           "Brought Docker, Elasticsearch and JasperReports into the workflow.",
           "Worked with Scrum: dailies, sprint planning and retrospectives.",
         ],
       },
       "ntt-inicio": {
-        rol: "Intern and Junior Developer",
+        rol: "Intern and Junior Full-Stack Developer",
         lugar: "Sant Joan d'Alacant · Hybrid",
-        resumen: "Started as a fullstack development intern and stayed on as a junior developer.",
+        resumen: "Started as a full-stack development intern and stayed on as a junior developer.",
         detalle: [
           "Internship (Mar–May 2023): web applications with Angular and Spring Boot, and internal apps with Angular and Node.js.",
           "Internship: process automation with Blue Prism, supervised by a senior team.",
