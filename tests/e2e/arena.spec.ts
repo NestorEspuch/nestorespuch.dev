@@ -44,7 +44,18 @@ test("con el puntero quieto deja de redibujar", async ({ page }) => {
   await page.goto("/");
   await expect.poll(() => colorH1(page)).toBe(transparente);
   await barrer(page);
-  await page.waitForTimeout(1600);
+  let previo = -1;
+  await expect
+    .poll(
+      async () => {
+        const n = await frames(page);
+        const parado = n === previo;
+        previo = n;
+        return parado;
+      },
+      { intervals: [400], timeout: 4000 },
+    )
+    .toBe(true);
   const quieto = await frames(page);
   await page.waitForTimeout(500);
   expect(await frames(page)).toBe(quieto);
