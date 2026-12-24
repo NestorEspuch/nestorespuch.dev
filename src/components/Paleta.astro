@@ -85,7 +85,7 @@ const destinos = [
     height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: calc(var(--alto-cabecera) - 12px) var(--m) 0;
+    padding: calc(var(--alto-cabecera) - 12px) var(--m-der) 0 var(--m-izq);
     color: var(--niebla);
     background: rgba(27, 21, 32, 0.9);
     -webkit-backdrop-filter: blur(14px);
@@ -132,7 +132,7 @@ const destinos = [
     grid-row: 3;
     list-style: none;
     margin: 0;
-    padding: 0 0 var(--m);
+    padding: 0 0 max(var(--m), env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -167,8 +167,8 @@ const destinos = [
   }
   .cerrar {
     position: absolute;
-    top: var(--m);
-    right: var(--m);
+    top: max(var(--m), env(safe-area-inset-top));
+    right: var(--m-der);
     font: inherit;
     font-size: 15px;
     line-height: 1.3;

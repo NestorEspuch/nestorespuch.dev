@@ -16,8 +16,10 @@
   --lila: #b794d6;
   --linea: rgba(239, 233, 243, 0.16);
   --m: clamp(16px, 2.2vw, 32px);
+  --m-izq: max(var(--m), env(safe-area-inset-left));
+  --m-der: max(var(--m), env(safe-area-inset-right));
   --logo: 48px;
-  --alto-cabecera: calc(var(--m) + var(--logo) + 4px + 12px + 24px);
+  --alto-cabecera: calc(max(var(--m), env(safe-area-inset-top)) + var(--logo) + 4px + 12px + 24px);
 }
 
 @media (max-width: 820px) {

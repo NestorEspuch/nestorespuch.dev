@@ -11,7 +11,7 @@ const anio = new Date().getFullYear();
   footer {
     margin-top: 18vh;
     padding-top: 18px;
-    padding-bottom: 28px;
+    padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
     border-top: 1px solid var(--linea);
     font-size: 13px;
     color: var(--niebla-3);
