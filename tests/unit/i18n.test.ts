@@ -25,7 +25,7 @@ describe("i18n", () => {
   it("cada puesto y cada proyecto tiene texto en los dos idiomas", () => {
     for (const tx of [es, en]) {
       for (const p of experiencia) expect(tx.experiencia.puestos[p.id]).toBeDefined();
-      for (const p of proyectos) expect(tx.proyectos.descripciones[p.nombre as keyof typeof tx.proyectos.descripciones]).toBeTruthy();
+      for (const p of proyectos) expect(tx.proyectos.descripciones[p.nombre]).toBeTruthy();
     }
   });
   it("rutas y cambio de idioma", () => {

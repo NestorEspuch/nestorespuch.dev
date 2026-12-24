@@ -11,7 +11,7 @@ interface Props {
 }
 const { num, idioma } = Astro.props;
 const tx = t(idioma).proyectos;
-const lista = proyectos.map((p) => ({ ...p, descripcion: tx.descripciones[p.nombre as keyof typeof tx.descripciones] }));
+const lista = proyectos.map((p) => ({ ...p, descripcion: tx.descripciones[p.nombre] }));
 const inicial = lista.slice(0, 3);
 ---
 

@@ -1,6 +1,7 @@
 ---
 import { sitio } from "../data/sitio";
 import { t, otroIdioma, rutaInicio, type Idioma } from "../i18n";
+import type { Accion } from "../lib/destino";
 
 interface Props {
   secciones: { id: string; nombre: string }[];
@@ -12,17 +13,19 @@ const { secciones, cv, idioma } = Astro.props;
 const tx = t(idioma).paleta;
 const otro = otroIdioma(idioma);
 
-const destinos = [
-  ...secciones.map((s) => ({ nombre: s.nombre, href: `#${s.id}`, externo: false })),
-  { nombre: tx.escribeme, href: `mailto:${sitio.email}`, externo: false },
-  { nombre: "GitHub", href: sitio.github, externo: true },
-  { nombre: "LinkedIn", href: sitio.linkedin, externo: true },
-  { nombre: tx.spinefy, href: sitio.spinefyApp, externo: true },
-  { nombre: tx.cambio, href: rutaInicio(otro), externo: false, lang: otro },
+type Destino = { nombre: string; href: string; accion: Accion; idioma?: Idioma };
+
+const destinos: Destino[] = [
+  ...secciones.map((s) => ({ nombre: s.nombre, href: `#${s.id}`, accion: "seccion" as const })),
+  { nombre: tx.escribeme, href: `mailto:${sitio.email}`, accion: "enlace" },
+  { nombre: "GitHub", href: sitio.github, accion: "externo" },
+  { nombre: "LinkedIn", href: sitio.linkedin, accion: "externo" },
+  { nombre: tx.spinefy, href: sitio.spinefyApp, accion: "externo" },
+  { nombre: tx.cambio, href: rutaInicio(otro), accion: "enlace", idioma: otro },
   ...(cv
     ? [
-        { nombre: tx.verCV, href: cv, externo: false, visor: true },
-        { nombre: tx.descargarCV, href: cv, externo: false, descarga: true },
+        { nombre: tx.verCV, href: cv, accion: "visor" as const },
+        { nombre: tx.descargarCV, href: cv, accion: "descarga" as const },
       ]
     : []),
 ];
@@ -49,11 +52,9 @@ const destinos = [
             role="option"
             id={`op-${i}`}
             data-href={d.href}
-            data-externo={d.externo ? "1" : undefined}
-            data-visor={"visor" in d ? "1" : undefined}
-            data-descarga={"descarga" in d ? "1" : undefined}
-            lang={"lang" in d ? d.lang : undefined}
-            data-idioma={"lang" in d ? d.lang : undefined}
+            data-accion={d.accion}
+            lang={d.idioma}
+            data-idioma={d.idioma}
             aria-selected="false"
           >
             {d.nombre}
@@ -105,7 +106,7 @@ const destinos = [
   input,
   ul,
   #paleta-vacio {
-    grid-column: 2 / -1;
+    grid-column: 2 / span 2;
   }
   input {
     grid-row: 1;

@@ -1,3 +1,5 @@
+import type { NombreProyecto } from "../data/proyectos";
+
 export const es = {
   meta: {
     titulo: "Néstor Espuch — Desarrollador Fullstack Angular + Spring Boot",
@@ -169,7 +171,7 @@ export const es = {
       AllowArrows_TMO: "Userscript para navegar entre capítulos con las flechas del teclado.",
       MangList: "Mi proyecto final de DAW: web, app móvil y API REST para gestionar listas de manga.",
       "WallDash-demo": "Demo pública de un dashboard domótico para tablets de pared, con asistente de voz.",
-    },
+    } satisfies Record<NombreProyecto, string>,
   },
   comoSoy: {
     titulo: "Cómo soy",

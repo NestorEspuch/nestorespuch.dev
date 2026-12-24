@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { CALMA, crearPasada, espera, posicion, puedePasar, type Pasada } from "../../src/lib/pasada";
+import { describe, expect, it, vi, afterEach } from "vitest";
+import { CALMA, crearPasada, espera, posicion, puedePasar, type Pasada, Agenda } from "../../src/lib/pasada";
 
 const secuencia = (valores: number[]) => {
   let i = 0;
@@ -110,5 +110,53 @@ describe("posicion", () => {
     posicion(p, 0.25, q);
     expect(q.x).toBeCloseTo(50, 6);
     expect(q.y).toBeCloseTo(10, 6);
+  });
+});
+
+describe("Agenda", () => {
+  const preparar = () => {
+    vi.useFakeTimers();
+    let ahora = 0;
+    const llamadas: number[] = [];
+    const agenda = new Agenda(() => llamadas.push(ahora), () => ahora, () => 0);
+    const pasar = (segundos: number) => {
+      ahora += segundos;
+      vi.advanceTimersByTime(segundos * 1000);
+    };
+    return { agenda, llamadas, pasar };
+  };
+  afterEach(() => vi.useRealTimers());
+
+  it("la primera pasada llega a los 3 s y las siguientes cada 7 s", () => {
+    const { agenda, llamadas, pasar } = preparar();
+    agenda.empezar();
+    pasar(2.9);
+    expect(llamadas).toEqual([]);
+    pasar(0.2);
+    expect(llamadas).toHaveLength(1);
+    agenda.siguiente();
+    pasar(6.9);
+    expect(llamadas).toHaveLength(1);
+    pasar(0.2);
+    expect(llamadas).toHaveLength(2);
+  });
+
+  it("aplazar retrasa la pasada pendiente sin adelantarla nunca", () => {
+    const { agenda, llamadas, pasar } = preparar();
+    agenda.empezar();
+    pasar(2);
+    agenda.aplazar(2);
+    pasar(6.9);
+    expect(llamadas).toEqual([]);
+    pasar(0.2);
+    expect(llamadas).toHaveLength(1);
+  });
+
+  it("parar cancela la pasada pendiente", () => {
+    const { agenda, llamadas, pasar } = preparar();
+    agenda.empezar();
+    agenda.parar();
+    pasar(20);
+    expect(llamadas).toEqual([]);
   });
 });

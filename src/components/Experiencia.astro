@@ -2,6 +2,7 @@
 import CabeceraSeccion from "./CabeceraSeccion.astro";
 import { experiencia, formacion } from "../data/experiencia";
 import { t, type Idioma } from "../i18n";
+import { rangoAnios } from "../lib/experiencia";
 
 interface Props {
   num: number;
@@ -11,14 +12,6 @@ interface Props {
 const { num, idioma } = Astro.props;
 const tx = t(idioma).experiencia;
 const puestos = experiencia.map((p) => ({ ...p, ...tx.puestos[p.id] }));
-
-const anio = (ym: string) => ym.slice(0, 4);
-const anios = (periodos: { inicio: string; fin: string | null }[]) => {
-  const desde = anio(periodos[0].inicio);
-  const ultimo = periodos[periodos.length - 1].fin;
-  const hasta = ultimo === null ? tx.hoy : anio(ultimo);
-  return desde === hasta ? desde : `${desde} – ${hasta}`;
-};
 ---
 
 <section id="experiencia" aria-labelledby="t-experiencia">
@@ -29,7 +22,7 @@ const anios = (periodos: { inicio: string; fin: string | null }[]) => {
         <li class="puesto">
           <details>
             <summary class="reticula fila">
-              <span class="anios tenue">{anios(p.periodos)}</span>
+              <span class="anios tenue">{rangoAnios(p.periodos, tx.hoy)}</span>
               <span class="empresa">{p.empresa}</span>
               <span class="rol">{p.rol}</span>
               <span class="lugar tenue">

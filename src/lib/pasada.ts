@@ -60,3 +60,48 @@ export function posicion(p: Pasada, t: number, destino: { x: number; y: number }
   destino.y = a * p.y0 + b * p.cy + c * p.y1;
   return u < 1;
 }
+
+const MARGEN_TEMPORIZADOR = 20;
+
+export class Agenda {
+  private readonly alVencer: () => void;
+  private readonly ahora: () => number;
+  private readonly rand: () => number;
+  private proxima = 0;
+  private temporizador: ReturnType<typeof setTimeout> | undefined;
+
+  constructor(alVencer: () => void, ahora: () => number = () => performance.now() / 1000, rand: () => number = Math.random) {
+    this.alVencer = alVencer;
+    this.ahora = ahora;
+    this.rand = rand;
+  }
+
+  empezar(): void {
+    this.proxima = this.ahora() + espera(this.rand, true);
+    this.armar();
+  }
+
+  siguiente(): void {
+    this.proxima = this.ahora() + espera(this.rand);
+    this.armar();
+  }
+
+  aplazar(desde: number): void {
+    this.proxima = Math.max(this.proxima, desde + espera(this.rand));
+  }
+
+  parar(): void {
+    clearTimeout(this.temporizador);
+  }
+
+  private armar(): void {
+    clearTimeout(this.temporizador);
+    const falta = Math.max(0, this.proxima - this.ahora()) * 1000 + MARGEN_TEMPORIZADOR;
+    this.temporizador = setTimeout(() => this.vencer(), falta);
+  }
+
+  private vencer(): void {
+    if (this.ahora() < this.proxima) this.armar();
+    else this.alVencer();
+  }
+}

@@ -12,22 +12,18 @@ const { num, idioma } = Astro.props;
 const tx = t(idioma).certificaciones;
 ---
 
-{
-  certificaciones.length > 0 && (
-    <section id="certificaciones" aria-labelledby="t-certificaciones">
-      <CabeceraSeccion {num} titulo={tx.titulo} frase={tx.frase} id="t-certificaciones" />
-      <ul class="filas">
-        {certificaciones.map((c) => (
-          <li class="reticula fila">
-            <span class="tenue">{c.fecha}</span>
-            <span class="nombre">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.nombre}</a> : c.nombre}</span>
-            <span class="tenue">{c.emisor}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
+<section id="certificaciones" aria-labelledby="t-certificaciones">
+  <CabeceraSeccion {num} titulo={tx.titulo} frase={tx.frase} id="t-certificaciones" />
+  <ul class="filas">
+    {certificaciones.map((c) => (
+      <li class="reticula fila">
+        <span class="tenue">{c.fecha}</span>
+        <span class="nombre">{c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.nombre}</a> : c.nombre}</span>
+        <span class="tenue">{c.emisor}</span>
+      </li>
+    ))}
+  </ul>
+</section>
 
 <style>
   section {

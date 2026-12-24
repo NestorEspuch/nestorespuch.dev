@@ -1,6 +1,5 @@
+import type { Periodo } from "../data/experiencia";
 import { t, type Idioma } from "../i18n";
-
-export type Periodo = { inicio: string; fin: string | null };
 
 const indiceMes = (ym: string): number => {
   const [a, m] = ym.split("-").map(Number);
@@ -33,4 +32,13 @@ export function textoAnios(meses: number, idioma: Idioma = "es"): string {
 export function textoMeses(meses: number, idioma: Idioma = "es"): string {
   const a = t(idioma).anios;
   return `${meses} ${meses === 1 ? a.mes : a.meses} ${a.experiencia}`;
+}
+
+const anio = (ym: string): string => ym.slice(0, 4);
+
+export function rangoAnios(periodos: readonly Periodo[], textoHoy: string): string {
+  const desde = anio(periodos[0].inicio);
+  const ultimo = periodos[periodos.length - 1].fin;
+  const hasta = ultimo === null ? textoHoy : anio(ultimo);
+  return desde === hasta ? desde : `${desde} – ${hasta}`;
 }

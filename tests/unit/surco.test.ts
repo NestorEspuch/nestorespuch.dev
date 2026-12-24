@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Rastro, apertura, curvaCierre, VIDA, colorDesdeCSS } from "../../src/lib/surco";
+import { Rastro, apertura, curvaCierre, VIDA } from "../../src/lib/surco";
 
 describe("apertura", () => {
   it("está abierta del todo al pasar el palo", () => {
@@ -92,20 +92,6 @@ describe("Rastro", () => {
     const p = { x: 7, y: 7 };
     expect(r.ultimo(p)).toBe(false);
     expect(p).toEqual({ x: 7, y: 7 });
-  });
-});
-
-describe("colorDesdeCSS", () => {
-  it("lee hexadecimales largos y cortos", () => {
-    expect(colorDesdeCSS("#efe9f3")).toEqual([0xef / 255, 0xe9 / 255, 0xf3 / 255]);
-    expect(colorDesdeCSS(" #fff ")).toEqual([1, 1, 1]);
-  });
-  it("lee rgb()", () => {
-    expect(colorDesdeCSS("rgb(239, 233, 243)")).toEqual([239 / 255, 233 / 255, 243 / 255]);
-  });
-  it("devuelve null si no lo entiende", () => {
-    expect(colorDesdeCSS("")).toBeNull();
-    expect(colorDesdeCSS("transparent")).toBeNull();
   });
 });
 

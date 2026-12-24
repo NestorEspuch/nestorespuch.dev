@@ -1,17 +1,19 @@
+import type { Proyecto } from "../data/proyectos";
 import { elegirAlAzar } from "../lib/azar";
+import { trozosNombre } from "../lib/repo";
 
-type Proyecto = { nombre: string; descripcion: string; stack: string; url: string };
+type FilaProyecto = Proyecto & { descripcion: string };
 
 const lista = document.getElementById("lista-repos");
 const boton = document.getElementById("otros") as HTMLButtonElement | null;
 const datos = document.getElementById("datos-repos");
 
 if (lista && boton && datos && document.getElementById("plantilla-repo")) {
-  const proyectos = JSON.parse(datos.textContent ?? "[]") as Proyecto[];
+  const proyectos = JSON.parse(datos.textContent ?? "[]") as FilaProyecto[];
   boton.hidden = false;
 
   const plantilla = document.getElementById("plantilla-repo") as HTMLTemplateElement | null;
-  const fila = (p: Proyecto) => {
+  const fila = (p: FilaProyecto) => {
     const li = (plantilla!.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
     const a = li.querySelector<HTMLAnchorElement>("a.repo")!;
     a.href = p.url;
@@ -19,9 +21,9 @@ if (lista && boton && datos && document.getElementById("plantilla-repo")) {
     li.querySelector(".desc")!.textContent = p.descripcion;
     const nombre = li.querySelector(".nombre-repo")!;
     nombre.replaceChildren();
-    p.nombre.split(".").forEach((parte, i, arr) => {
-      nombre.append(parte);
-      if (i < arr.length - 1) nombre.append(".", document.createElement("wbr"));
+    trozosNombre(p.nombre).forEach((trozo, i) => {
+      if (i > 0) nombre.append(document.createElement("wbr"));
+      nombre.append(trozo);
     });
     return li;
   };

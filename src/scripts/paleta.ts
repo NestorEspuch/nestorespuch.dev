@@ -1,6 +1,9 @@
 import { etiquetaAtajo } from "../lib/atajo";
+import { esAccion, type Accion } from "../lib/destino";
 import { filtrarDestinos } from "../lib/filtro";
 import { esTactil } from "../lib/tactil";
+import { sitio } from "../data/sitio";
+import { esIdioma } from "../i18n/idioma";
 import { recordarIdioma } from "./idioma";
 
 const boton = document.getElementById("abrir-paleta") as HTMLButtonElement | null;
@@ -52,25 +55,42 @@ if (boton && dialogo && entrada && vacio) {
     entrada.focus();
   };
 
-  const ir = (el: HTMLElement) => {
-    const href = el.dataset.href!;
-    destino = href.startsWith("#") ? document.querySelector<HTMLElement>(`${href} :is(h1, h2)`) : null;
-    dialogo.close();
-    if (el.dataset.idioma) recordarIdioma(el.dataset.idioma);
-    if (el.dataset.descarga) {
-      const a = document.createElement("a");
-      a.href = href;
-      a.download = "CV-Nestor-Espuch.pdf";
-      a.click();
-    } else if (el.dataset.visor) {
-      document.dispatchEvent(new CustomEvent("abrir-cv"));
-    } else if (el.dataset.externo) {
-      window.open(href, "_blank", "noopener,noreferrer");
-    } else if (href.startsWith("#")) {
-      location.hash = href;
-    } else {
-      location.href = href;
+  const ejecutar = (accion: Accion, href: string) => {
+    switch (accion) {
+      case "descarga": {
+        const a = document.createElement("a");
+        a.href = href;
+        a.download = sitio.archivoCV;
+        a.click();
+        return;
+      }
+      case "visor":
+        document.dispatchEvent(new CustomEvent("abrir-cv"));
+        return;
+      case "externo":
+        window.open(href, "_blank", "noopener,noreferrer");
+        return;
+      case "seccion":
+        location.hash = href;
+        return;
+      case "enlace":
+        location.href = href;
+        return;
+      default: {
+        const imposible: never = accion;
+        return imposible;
+      }
     }
+  };
+
+  const ir = (el: HTMLElement) => {
+    const href = el.dataset.href;
+    const accion = el.dataset.accion;
+    if (!href || !esAccion(accion)) return;
+    destino = accion === "seccion" ? document.querySelector<HTMLElement>(`${href} :is(h1, h2)`) : null;
+    dialogo.close();
+    if (esIdioma(el.dataset.idioma)) recordarIdioma(el.dataset.idioma);
+    ejecutar(accion, href);
   };
 
   boton.addEventListener("click", abrir);

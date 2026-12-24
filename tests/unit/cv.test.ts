@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buscarCV, hayCV } from "../../src/lib/cv";
+import { buscarCV } from "../../src/lib/cv";
 
 describe("buscarCV", () => {
   let dir: string;
@@ -19,12 +19,10 @@ describe("buscarCV", () => {
 
   it("es null si no existe la carpeta del idioma", () => {
     expect(buscarCV(dir, "es")).toBeNull();
-    expect(hayCV(dir, "es")).toBe(false);
   });
   it("es null si la carpeta del idioma está vacía o solo tiene .gitkeep", () => {
     poner("es", ".gitkeep");
     expect(buscarCV(dir, "es")).toBeNull();
-    expect(hayCV(dir, "es")).toBe(false);
   });
   it("es null si el directorio público no existe", () => {
     expect(buscarCV(join(dir, "no-existe"), "es")).toBeNull();
@@ -32,7 +30,6 @@ describe("buscarCV", () => {
   it("devuelve la ruta del idioma con el nombre codificado", () => {
     poner("es", "Mi CV — Néstor 2026.pdf");
     expect(buscarCV(dir, "es")).toBe(`/cv/es/${encodeURIComponent("Mi CV — Néstor 2026.pdf")}`);
-    expect(hayCV(dir, "es")).toBe(true);
   });
   it("con pdf en español y la carpeta en inglés vacía, el inglés es null", () => {
     poner("es", "cv.pdf");

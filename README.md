@@ -32,8 +32,8 @@ El PDF se sube al repositorio: el despliegue compila desde git, así que un CV q
 
 - `src/data/`: el contenido (textos, experiencia, proyectos). Casi todo se edita aquí.
 - `src/components/`: una pieza por sección de la página.
-- `src/scripts/`: el JavaScript del navegador (fondo, paleta de comandos, revelado de texto).
-- `src/lib/`: funciones puras con sus pruebas en `tests/unit/`.
+- `src/scripts/`: el JavaScript del navegador (fondo, paleta de comandos, revelado de texto). El efecto del nombre tiene su shader y su dibujado del texto en `src/scripts/arena/`.
+- `src/lib/`: funciones puras con sus pruebas en `tests/unit/`, y las ayudas comunes del navegador (`webgl.ts`, `tactil.ts`).
 - `tests/e2e/`: pruebas de extremo a extremo.
 - `public/`: iconos, fuente y archivos estáticos.
 

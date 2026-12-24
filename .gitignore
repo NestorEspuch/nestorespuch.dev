@@ -12,3 +12,4 @@ dist-sin-cv-public/
 .env*
 .vscode/
 *.log
+.clean/

@@ -1,4 +1,4 @@
-import type { Periodo } from "../lib/experiencia";
+export type Periodo = { inicio: string; fin: string | null };
 
 export type Puesto = {
   id: "ntt-actual" | "gestem" | "tich" | "ntt-inicio";

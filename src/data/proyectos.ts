@@ -1,10 +1,14 @@
+export type NombreProyecto = "nestorespuch.dev" | "webdavsync.koplugin" | "WhatsappBetaBot" | "AllowArrows_TMO" | "MangList" | "WallDash-demo";
+
 export type Proyecto = {
-  nombre: string;
+  nombre: NombreProyecto;
   stack: string;
   url: string;
 };
 
-const gh = "https://github.com/NestorEspuch";
+import { sitio } from "./sitio";
+
+const gh = sitio.github;
 
 export const proyectos: Proyecto[] = [
   {
