@@ -2,8 +2,9 @@ import type { Textos } from "./es";
 
 export const en: Textos = {
   meta: {
-    titulo: "Néstor Espuch — Angular + Spring Boot Developer",
-    descripcion: "Portfolio of Néstor Espuch, Angular + Spring Boot developer based in Petrer, Alicante, Spain.",
+    titulo: "Néstor Espuch — Full-Stack Angular + Spring Boot Developer",
+    descripcion: "Full-stack Angular + Spring Boot developer in Petrer (Alicante, Spain). Experience in consulting and product, and creator of Spinefy, on web, Android and iOS.",
+    puesto: "Full-stack Angular + Spring Boot developer",
     locale: "en_GB",
     ogAlt: "Néstor Espuch, Angular + Spring Boot",
   },

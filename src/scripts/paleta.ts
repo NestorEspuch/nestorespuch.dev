@@ -11,7 +11,7 @@ const vacio = document.getElementById("paleta-vacio");
 if (boton && dialogo && entrada && vacio) {
   const etiqueta = etiquetaAtajo(navigator.platform, esTactil(), dialogo.dataset.irA);
   boton.textContent = etiqueta;
-  boton.setAttribute("aria-label", `${dialogo.dataset.abrir} (${etiqueta})`);
+  boton.setAttribute("aria-label", `${etiqueta}, ${dialogo.dataset.abrir}`);
   boton.hidden = false;
 
   const opciones = [...dialogo.querySelectorAll<HTMLElement>("[role=option]")].map((el) => ({

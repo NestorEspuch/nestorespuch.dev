@@ -18,7 +18,7 @@ const otro = otroIdioma(idioma);
   <nav class="der" aria-label={tx.navegacion}>
     <a href={`mailto:${sitio.email}`}>{tx.escribeme}</a>
     {cv && <a id="abrir-cv" href={cv} target="_blank" rel="noopener">{tx.cv}</a>}
-    <a class="idioma" data-idioma={otro} href={rutaInicio(otro)} hreflang={otro} lang={otro} aria-label={tx.cambioEtiqueta}>{tx.cambio}</a>
+    <a class="idioma" data-idioma={otro} href={rutaInicio(otro)} hreflang={otro} lang={otro} aria-label={`${tx.cambio}, ${tx.cambioEtiqueta}`}>{tx.cambio}</a>
     <button type="button" id="abrir-paleta" aria-haspopup="dialog" hidden></button>
   </nav>
 </header>

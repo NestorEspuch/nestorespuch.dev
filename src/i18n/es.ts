@@ -1,7 +1,8 @@
 export const es = {
   meta: {
-    titulo: "Néstor Espuch — Desarrollador Angular + Spring Boot",
-    descripcion: "Portfolio de Néstor Espuch, desarrollador Angular + Spring Boot en Petrer, Alicante.",
+    titulo: "Néstor Espuch — Desarrollador Fullstack Angular + Spring Boot",
+    descripcion: "Desarrollador fullstack Angular + Spring Boot en Petrer (Alicante). Experiencia en consultoría y producto, y creador de Spinefy, en web, Android e iOS.",
+    puesto: "Desarrollador fullstack Angular + Spring Boot",
     locale: "es_ES",
     ogAlt: "Néstor Espuch, Angular + Spring Boot",
   },
