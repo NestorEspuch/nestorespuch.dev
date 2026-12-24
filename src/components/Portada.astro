@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { t, type Idioma } from "../i18n";
 import Fondo from "./Fondo.astro";
+import Numeros from "./Numeros.astro";
 import Cabecera from "./Cabecera.astro";
 import Inicio from "./Inicio.astro";
 import QuienSoy from "./QuienSoy.astro";
@@ -47,6 +48,7 @@ const num = (id: string) => secciones.indexOf(id) + 2;
 
 <Base idioma={idioma}>
   <Fondo />
+  <Numeros />
   <Cabecera idioma={idioma} cv={cv} />
   <Paleta idioma={idioma} secciones={destinosSecciones} cv={cv} />
   <VisorCV idioma={idioma} cv={cv} />

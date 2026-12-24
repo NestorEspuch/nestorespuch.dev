@@ -1,5 +1,6 @@
 import { Rastro, colorDesdeCSS } from "../lib/surco";
 import { crearPasada, espera, posicion, puedePasar } from "../lib/pasada";
+import { viento as soplo } from "../lib/deshacer";
 
 declare global {
   interface Window {
@@ -24,7 +25,7 @@ const VELOCIDAD_GRANO = 6;
 
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `precision highp float;
-uniform sampler2D tx;uniform vec2 r;uniform vec4 pts[${PUNTOS + 1}];uniform float ancho,celda;uniform vec3 col,lila;uniform vec2 reg;uniform float t,esc,ondas,sem;
+uniform sampler2D tx;uniform vec2 r;uniform vec4 pts[${PUNTOS + 1}];uniform float ancho,celda;uniform vec3 col,lila;uniform vec2 reg;uniform float t,esc,ondas,sem,viento,techo;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float gv(vec2 p,float o){float k=floor(sem),u=fract(sem);u=u*u*(3.-2.*u);return .5+(mix(hs(p+fract(k*.618+o)*97.),hs(p+fract((k+1.)*.618+o)*97.),u)-.5)/sqrt(u*u+(1.-u)*(1.-u));}
@@ -53,8 +54,10 @@ vec3 tinta(vec2 f){
 }
 void main(){
  vec2 f=gl_FragCoord.xy;
+ if(viento<.001&&f.y>techo){gl_FragColor=vec4(0.);return;}
  float mejor=1e9,w=0.,dist=0.;vec2 eje=f,nor=vec2(0.,1.),tg=vec2(1.,0.);
  for(int i=1;i<${PUNTOS + 1};i++){
+  if(viento>.001)break;
   vec4 a=pts[i-1];vec4 b=pts[i];
   if(b.w<.5||a.z+b.z<.001)continue;
   vec2 ab=b.xy-a.xy;float l2=dot(ab,ab);
@@ -92,6 +95,16 @@ void main(){
   }
   cerca=fuerza*(1.-smoothstep(w*2.,w*5.,dist));
  }
+ if(viento>.001){
+  vec2 cv=f/esc;
+  float rh=h(floor(cv/1.6)+vec2(3.1,7.7));
+  float thr=.3*n(cv/46.+7.3)+.45*rh+.25*(1.-f.y/r.y);
+  float lp=clamp((viento*1.9-thr)/.8,0.,1.);
+  vec2 o=vec2((n(cv/34.+1.9)-.5)*120.*lp,lp*lp*(120.+260.*rh))*esc;
+  s=f-o;
+  a=T(s,f)*(1.-smoothstep(.35,1.,lp*(.7+.6*rh)));
+  cerca=0.;
+ }
  float b=max(A(s+reg)-A(s),0.)*.4*cerca;
  vec2 cm=f/esc;
  float man=n(cm/22.+vec2(sem*.28,-sem*.17))+.5*n(cm/8.-vec2(sem*.21,sem*.33)+4.2);
@@ -119,6 +132,10 @@ function iniciar(): void {
   let uEsc: WebGLUniformLocation | null = null;
   let uOndas: WebGLUniformLocation | null = null;
   let uSem: WebGLUniformLocation | null = null;
+  let uViento: WebGLUniformLocation | null = null;
+  let uTecho: WebGLUniformLocation | null = null;
+  let techo = 0;
+  let viento = 0;
   let latido = 0;
   let ondas = 0;
   let ultimoDibujo = 0;
@@ -189,6 +206,8 @@ function iniciar(): void {
     uEsc = g.getUniformLocation(programa, "esc");
     uOndas = g.getUniformLocation(programa, "ondas");
     uSem = g.getUniformLocation(programa, "sem");
+    uViento = g.getUniformLocation(programa, "viento");
+    uTecho = g.getUniformLocation(programa, "techo");
     g.uniform3fv(g.getUniformLocation(programa, "col"), color("--niebla", [1, 1, 1]));
     g.uniform3fv(g.getUniformLocation(programa, "lila"), color("--lila", [0.72, 0.58, 0.84]));
     return true;
@@ -212,10 +231,11 @@ function iniciar(): void {
     const tam = parseFloat(estilo.fontSize);
     const pad = Math.ceil(Math.max(tam * 0.3, MARGEN));
     const ancho = h1.offsetWidth;
-    const alto = h1.offsetHeight + pad * 2;
+    const extra = Math.round(Math.min(innerHeight * 0.7, h1.offsetHeight * 1.1));
+    const alto = h1.offsetHeight + pad * 2 + extra;
     const max = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
     escala = Math.min(devicePixelRatio || 1, max / ancho, max / alto);
-    lienzo.style.top = `${-pad}px`;
+    lienzo.style.top = `${-pad - extra}px`;
     lienzo.style.width = `${ancho}px`;
     lienzo.style.height = `${alto}px`;
     lienzo.style.transform = "";
@@ -232,6 +252,7 @@ function iniciar(): void {
     const h = Math.max(1, Math.round(alto * escala));
     lienzo.width = w;
     lienzo.height = h;
+    techo = h - extra * escala;
     const c = texto.canvas;
     c.width = w;
     c.height = h;
@@ -307,6 +328,8 @@ function iniciar(): void {
     ondas = abierto > ondas ? ondas + (abierto - ondas) * k : abierto;
     ultimoDibujo = ahora;
     gl.uniform1f(uOndas, ondas);
+    gl.uniform1f(uViento, viento);
+    gl.uniform1f(uTecho, techo);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -421,6 +444,7 @@ function iniciar(): void {
       rastro.vaciar();
       trazando = false;
       activo = true;
+      viento = medirViento();
       dibujar(performance.now() / 1000);
       h1.classList.add("arena-activa");
       pausado = false;
@@ -486,8 +510,23 @@ function iniciar(): void {
     { passive: true },
   );
 
+  const medirViento = () => soplo(scrollY, innerHeight);
+  addEventListener(
+    "scroll",
+    () => {
+      if (!activo || !heroVisible) return;
+      const v = medirViento();
+      if (v === viento) return;
+      viento = v;
+      pedir();
+    },
+    { passive: true },
+  );
+
   const reanudar = () => {
     if (!activo) return;
+    viento = medirViento();
+    if (heroVisible) pedir();
     latir();
     if (!heroVisible || document.hidden) {
       clearTimeout(temporizador);
