@@ -112,27 +112,37 @@ export const es = {
     titulo: "Spinefy",
     frase: "Tu biblioteca como una estantería real, no como una lista.",
     estado:
-      "Spinefy está en producción con usuarios reales en web, Android, iOS y PWA. Habla seis idiomas. Y puede que pronto tenga suscripciones.",
+      "Spinefy está en producción con usuarios reales en web, Android e iOS, y también tiene app para Apple Watch y Wear OS. Está disponible en seis idiomas, y ahora estoy integrando la pasarela de pagos.",
     capas: [
       {
         nombre: "Interfaz",
         tecnologia: "Angular 20, Ionic 8 y Capacitor 8",
-        decision: "Una sola base de código para web, Android, iOS y PWA, con i18n en seis idiomas con Transloco.",
+        decision:
+          "La empecé antes del auge de la IA, cuando mantener yo solo tres proyectos nativos no era realista. Como ya dominaba Angular, elegí una sola base de código que compila a web, Android e iOS.",
       },
       {
         nombre: "API",
-        tecnologia: "Node.js, Express 5, JWT y Google OAuth",
-        decision: "Autenticación multirrol con verificación por email y auditoría.",
+        tecnologia: "Node.js, Express 5, JWT y OAuth de Google y Apple",
+        decision:
+          "La diseñé mientras trabajaba en TICH, y elegí lo que usaba a diario para avanzar rápido; después me especialicé en Spring Boot. Hay administradores que moderan denuncias y contenido, y en los grupos, roles de propietario, admin, bibliotecario y miembro que el servidor comprueba en cada petición.",
       },
       {
         nombre: "Datos",
         tecnologia: "MongoDB con Mongoose, y las APIs de Google Books y Open Library",
-        decision: "Metadatos y portadas de dos fuentes, y ordenación de estanterías que agrupa por sagas.",
+        decision:
+          "MongoDB, porque la app iba hacia chats y una parte social, con mucho volumen de datos y estructuras que evolucionan. Combino dos fuentes de libros para cubrir el mayor catálogo posible, aunque unificarlas fuera un reto mayor.",
+      },
+      {
+        nombre: "Estantería",
+        tecnologia: "Algoritmo de ordenación propio",
+        decision:
+          "Con muchos libros, una estantería desordenada se vuelve ruido visual, y eso empuja a dejar la app. Por eso coloco primero los favoritos y los mejor valorados, y agrupo cada saga en su orden de lectura.",
       },
       {
         nombre: "Infraestructura",
         tecnologia: "VPS en Hetzner con Coolify",
-        decision: "Un proxy de imágenes con caché en disco de 5 GB, con evicción LRU y TTL.",
+        decision:
+          "Quería aprender a gestionar un servidor desde dentro, y además cuesta menos y me da más control que un servicio gestionado. Las portadas pasan por un proxy propio que las redimensiona y las guarda en caché: evita los límites de uso y la lentitud de servidores externos, y en el móvil cargan mucho antes.",
       },
     ],
   },

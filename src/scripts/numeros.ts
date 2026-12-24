@@ -125,7 +125,8 @@ function iniciar(): void {
     const m = margen();
     const vivos: { i: number; v: number; dir: number; x: number; y: number }[] = [];
     nums.forEach((nm, i) => {
-      const { y, v, dir } = estadoNumero(nm.seccion.getBoundingClientRect().top, vh, celdaAlto);
+      const caja = nm.seccion.getBoundingClientRect();
+      const { y, v, dir } = estadoNumero(caja.top, vh, celdaAlto, caja.height);
       if (v >= 1) return;
       vivos.push({ i, v, dir, x: nm.der ? innerWidth - m - anchos[i] : m, y });
     });

@@ -112,27 +112,37 @@ export const en: Textos = {
     titulo: "Spinefy",
     frase: "Your library as a real bookshelf, not a list.",
     estado:
-      "Spinefy is live with real users on web, Android, iOS and PWA. It speaks six languages. And it may soon have subscriptions.",
+      "Spinefy is live with real users on web, Android and iOS, and it also has apps for Apple Watch and Wear OS. It is available in six languages, and I am now integrating the payment gateway.",
     capas: [
       {
         nombre: "Interface",
         tecnologia: "Angular 20, Ionic 8 and Capacitor 8",
-        decision: "One codebase for web, Android, iOS and PWA, with i18n in six languages using Transloco.",
+        decision:
+          "I started it before the AI boom, when maintaining three native projects on my own was not realistic. As I already knew Angular well, I chose a single codebase that builds for web, Android and iOS.",
       },
       {
         nombre: "API",
-        tecnologia: "Node.js, Express 5, JWT and Google OAuth",
-        decision: "Multi-role authentication with email verification and auditing.",
+        tecnologia: "Node.js, Express 5, JWT and Google and Apple OAuth",
+        decision:
+          "I designed it while working at TICH and chose what I used every day to move fast; later I specialised in Spring Boot. Administrators moderate reports and content, and groups have owner, admin, librarian and member roles that the server checks on every request.",
       },
       {
         nombre: "Data",
         tecnologia: "MongoDB with Mongoose, plus the Google Books and Open Library APIs",
-        decision: "Metadata and covers from two sources, and shelf sorting that groups books by series.",
+        decision:
+          "MongoDB, because the app was heading towards chats and a social side, with a lot of data and structures that evolve. I combine two book sources to cover the widest possible catalogue, even though merging them was a bigger challenge.",
+      },
+      {
+        nombre: "Bookshelf",
+        tecnologia: "My own sorting algorithm",
+        decision:
+          "With many books, a messy shelf turns into visual noise, and that pushes people to drop the app. So favourites and the highest-rated books come first, and each series is grouped in reading order.",
       },
       {
         nombre: "Infrastructure",
         tecnologia: "Hetzner VPS with Coolify",
-        decision: "An image proxy with a 5 GB disk cache, using LRU eviction and TTL.",
+        decision:
+          "I wanted to learn how to run a server from the inside, and it also costs less and gives me more control than a managed service. Covers go through my own proxy, which resizes and caches them: it avoids usage limits and slow external servers, and they load much faster on mobile.",
       },
     ],
   },

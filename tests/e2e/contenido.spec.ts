@@ -6,9 +6,9 @@ test("spinefy enlaza a la app y a la landing", async ({ page }) => {
   const s = page.locator("#spinefy");
   await expect(s.locator('a[href="https://spinefy.app"]')).not.toHaveCount(0);
   await expect(s.locator('a[href="https://web.spinefy.app"]')).not.toHaveCount(0);
-  await expect(s.locator(".capa")).toHaveCount(4);
+  await expect(s.locator(".capa")).toHaveCount(5);
   await expect(s.locator("img")).toHaveCount(0);
-  await expect(s).toContainText("puede que pronto tenga suscripciones");
+  await expect(s).toContainText("estoy integrando la pasarela de pagos");
 });
 
 test("ia son filas concretas sin tarjetas", async ({ page }) => {
