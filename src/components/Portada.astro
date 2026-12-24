@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { t, type Idioma } from "../i18n";
+import { t, type Idioma, type Textos } from "../i18n";
 import Fondo from "./Fondo.astro";
 import Numeros from "./Numeros.astro";
 import Cabecera from "./Cabecera.astro";
@@ -34,16 +34,18 @@ const meses = mesesTrabajados(
 );
 const cv = buscarCV(dirPublic(), idioma);
 
-const secciones = ["quien-soy", "experiencia", ...(certificaciones.length > 0 ? ["certificaciones"] : []),
-  "spinefy",
-  "ia",
-  "proyectos",
-  "como-soy",
-  "esta-web",
-  "contacto",
-];
-const destinosSecciones = [{ id: "inicio", nombre: tx.secciones.inicio }, ...secciones.map((id) => ({ id, nombre: tx.secciones[id as keyof typeof tx.secciones] }))];
-const num = (id: string) => secciones.indexOf(id) + 2;
+const secciones = [
+  { id: "quien-soy", Componente: QuienSoy, props: { meses } },
+  { id: "experiencia", Componente: Experiencia },
+  ...(certificaciones.length > 0 ? [{ id: "certificaciones", Componente: Certificaciones }] : []),
+  { id: "spinefy", Componente: Spinefy },
+  { id: "ia", Componente: IA },
+  { id: "proyectos", Componente: Proyectos },
+  { id: "como-soy", Componente: ComoSoy },
+  { id: "esta-web", Componente: EstaWeb },
+  { id: "contacto", Componente: Contacto },
+] as const satisfies readonly { id: Exclude<keyof Textos["secciones"], "inicio"> }[];
+const destinosSecciones = [{ id: "inicio", nombre: tx.secciones.inicio }, ...secciones.map(({ id }) => ({ id, nombre: tx.secciones[id] }))];
 ---
 
 <Base idioma={idioma}>
@@ -54,15 +56,7 @@ const num = (id: string) => secciones.indexOf(id) + 2;
   <VisorCV idioma={idioma} cv={cv} />
   <main>
     <Inicio idioma={idioma} meses={meses} />
-    <QuienSoy idioma={idioma} num={num("quien-soy")} meses={meses} />
-    <Experiencia idioma={idioma} num={num("experiencia")} />
-    <Certificaciones idioma={idioma} num={num("certificaciones")} />
-    <Spinefy idioma={idioma} num={num("spinefy")} />
-    <IA idioma={idioma} num={num("ia")} />
-    <Proyectos idioma={idioma} num={num("proyectos")} />
-    <ComoSoy idioma={idioma} num={num("como-soy")} />
-    <EstaWeb idioma={idioma} num={num("esta-web")} />
-    <Contacto idioma={idioma} num={num("contacto")} />
+    {secciones.map((s, i) => <s.Componente idioma={idioma} num={i + 2} {...("props" in s ? s.props : {})} />)}
   </main>
   <Pie />
 </Base>

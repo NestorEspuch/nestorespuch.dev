@@ -1,4 +1,4 @@
-export {};
+import { leerUniformes, prepararPantalla, type Uniformes } from "../lib/webgl";
 
 declare global {
   interface Window {
@@ -8,7 +8,6 @@ declare global {
 
 window.__framesFondo = 0;
 
-const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const HUMO = `precision highp float;uniform vec2 r;uniform float t,s,movil;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -34,37 +33,13 @@ function iniciar(): void {
   const gl = lienzo.getContext("webgl", { antialias: false, premultipliedAlpha: false });
   if (!gl) return;
 
-  const crear = (tipo: number, fuente: string): WebGLShader | null => {
-    const sh = gl.createShader(tipo);
-    if (!sh) return null;
-    gl.shaderSource(sh, fuente);
-    gl.compileShader(sh);
-    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-  };
-
-  const enlazar = (fuente: string): WebGLProgram | null => {
-    const vs = crear(gl.VERTEX_SHADER, VERT);
-    const fs = crear(gl.FRAGMENT_SHADER, fuente);
-    const programa = gl.createProgram();
-    if (!vs || !fs || !programa) return null;
-    gl.attachShader(programa, vs);
-    gl.attachShader(programa, fs);
-    gl.bindAttribLocation(programa, 0, "p");
-    gl.linkProgram(programa);
-    return gl.getProgramParameter(programa, gl.LINK_STATUS) ? programa : null;
-  };
-
-  const u: Record<string, WebGLUniformLocation | null> = {};
+  const nombres = ["r", "t", "s", "movil"] as const;
+  let u: Uniformes<(typeof nombres)[number]>;
 
   const preparar = (): boolean => {
-    const humo = enlazar(HUMO);
+    const humo = prepararPantalla(gl, HUMO);
     if (!humo) return false;
-    gl.useProgram(humo);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    for (const nombre of ["r", "t", "s", "movil"]) u[nombre] = gl.getUniformLocation(humo, nombre);
+    u = leerUniformes(gl, humo, nombres);
     return true;
   };
   if (!preparar()) return;

@@ -2,8 +2,6 @@ import { experiencia, formacion } from "../data/experiencia";
 import { sitio } from "../data/sitio";
 import type { Idioma } from "../i18n/idioma";
 
-const tecnologias = ["Angular", "Spring Boot", "Java", "TypeScript", "Node.js", "PostgreSQL", "Docker", "REST"];
-
 export function fichaPersona(idioma: Idioma, url: string, puesto: string, raiz: string) {
   const persona = `${raiz}#persona`;
   const actual = experiencia.find((p) => p.periodos.some((x) => x.fin === null));
@@ -16,13 +14,18 @@ export function fichaPersona(idioma: Idioma, url: string, puesto: string, raiz: 
         "@type": "Person",
         "@id": persona,
         name: sitio.nombre,
-        alternateName: "Néstor Espuch Nicolau",
+        alternateName: sitio.nombreCompleto,
         url: raiz,
         jobTitle: puesto,
         ...(actual ? { worksFor: { "@type": "Organization", name: actual.empresa } } : {}),
-        address: { "@type": "PostalAddress", addressLocality: "Petrer", addressRegion: "Alicante", addressCountry: "ES" },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: sitio.ubicacion.localidad,
+          addressRegion: sitio.ubicacion.region,
+          addressCountry: sitio.ubicacion.pais,
+        },
         alumniOf: { "@type": "EducationalOrganization", name: formacion.centro },
-        knowsAbout: tecnologias,
+        knowsAbout: sitio.especialidades,
         sameAs: [sitio.linkedin, sitio.github],
       },
     ],

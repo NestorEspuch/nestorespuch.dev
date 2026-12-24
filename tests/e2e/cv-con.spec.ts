@@ -55,7 +55,7 @@ test("en móvil táctil el CV abre en pestaña nueva y hay descarga", async ({ b
   await page.locator("#abrir-paleta").tap();
   const descargar = page.locator("dialog#paleta [role=option]", { hasText: "Descargar CV" });
   await expect(descargar).toBeVisible();
-  await expect(descargar).toHaveAttribute("data-descarga", "1");
+  await expect(descargar).toHaveAttribute("data-accion", "descarga");
   await expect(descargar).toHaveAttribute("data-href", ruta);
   const [d] = await Promise.all([page.waitForEvent("download"), descargar.tap()]);
   expect(d.suggestedFilename()).toBe("CV-Nestor-Espuch.pdf");

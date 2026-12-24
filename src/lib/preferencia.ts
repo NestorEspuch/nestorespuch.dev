@@ -1,4 +1,4 @@
-import type { Idioma } from "../i18n/idioma";
+import { esIdioma, type Idioma } from "../i18n/idioma";
 
 export const COOKIE_IDIOMA = "idioma";
 
@@ -8,7 +8,7 @@ const BOT = /bot|crawl|spider|slurp|facebookexternalhit|embedly|preview|lighthou
 
 export function idiomaGuardado(cookie: string | null): Idioma | null {
   const valor = cookie?.match(new RegExp(`(?:^|;\\s*)${COOKIE_IDIOMA}=(es|en)(?:;|$)`))?.[1];
-  return valor === "es" || valor === "en" ? valor : null;
+  return esIdioma(valor) ? valor : null;
 }
 
 export function idiomaPreferido(acceptLanguage: string | null): Idioma | null {

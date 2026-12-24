@@ -1,5 +1,6 @@
 import { estadoNumero } from "../lib/deshacer";
-import { colorDesdeCSS } from "../lib/surco";
+import { colorDeVariable } from "../lib/color";
+import { leerUniformes, prepararPantalla, prepararTextura, type Uniformes } from "../lib/webgl";
 
 declare global {
   interface Window {
@@ -14,7 +15,6 @@ const VELOCIDAD = 4;
 const OPACIDAD = 0.06;
 const OPACIDAD_BORDE = 0.05;
 
-const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `precision highp float;
 uniform sampler2D tx;uniform float esc,sem,opa,opb;uniform vec3 col;
 uniform vec4 caja0,caja1,uv0,uv1;uniform float v0,v1,d0,d1;
@@ -74,44 +74,17 @@ function iniciar(): void {
   const texto = document.createElement("canvas").getContext("2d");
   if (!gl || !texto) return;
 
-  const compilar = (tipo: number, fuente: string): WebGLShader | null => {
-    const sh = gl.createShader(tipo);
-    if (!sh) return null;
-    gl.shaderSource(sh, fuente);
-    gl.compileShader(sh);
-    return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
-  };
+  const nombres = ["esc", "sem", "opa", "opb", "col", "caja0", "caja1", "uv0", "uv1", "v0", "v1", "d0", "d1"] as const;
+  let u: Uniformes<(typeof nombres)[number]>;
 
-  const u: Record<string, WebGLUniformLocation | null> = {};
   const preparar = (): boolean => {
-    const vs = compilar(gl.VERTEX_SHADER, VERT);
-    const fs = compilar(gl.FRAGMENT_SHADER, FRAG);
-    const prog = gl.createProgram();
-    if (!vs || !fs || !prog) return false;
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.bindAttribLocation(prog, 0, "p");
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
-    gl.useProgram(prog);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    for (const nombre of ["tx", "esc", "sem", "opa", "opb", "col", "caja0", "caja1", "uv0", "uv1", "v0", "v1", "d0", "d1"]) {
-      u[nombre] = gl.getUniformLocation(prog, nombre);
-    }
-    gl.uniform1i(u.tx, 0);
+    const prog = prepararPantalla(gl, FRAG);
+    if (!prog) return false;
+    prepararTextura(gl, prog);
+    u = leerUniformes(gl, prog, nombres);
     gl.uniform1f(u.opa, OPACIDAD);
     gl.uniform1f(u.opb, OPACIDAD_BORDE);
-    const color = colorDesdeCSS(getComputedStyle(document.documentElement).getPropertyValue("--niebla")) ?? [0.937, 0.914, 0.953];
-    gl.uniform3fv(u.col, color);
+    gl.uniform3fv(u.col, colorDeVariable("--niebla", [0.937, 0.914, 0.953]));
     return true;
   };
   if (!preparar()) return;
@@ -162,7 +135,7 @@ function iniciar(): void {
     if (!hayVivos) return;
     const c = texto.canvas;
     const filas = nums.length;
-    for (let k = 0; k < 2; k++) {
+    for (const k of [0, 1] as const) {
       const vivo = vivos[k];
       if (!vivo) {
         gl.uniform4f(u[`caja${k}`], 0, 0, 0, 0);
