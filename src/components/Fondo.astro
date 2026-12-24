@@ -7,10 +7,10 @@
 <style>
   #fondo {
     position: fixed;
-    top: 0;
+    top: calc(-120px - env(safe-area-inset-top));
     left: 0;
     width: 100%;
-    height: calc(100lvh + env(safe-area-inset-bottom) + 120px);
+    height: calc(100lvh + env(safe-area-inset-top) + env(safe-area-inset-bottom) + 240px);
     z-index: -1;
     display: block;
   }

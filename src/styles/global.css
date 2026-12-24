@@ -17,6 +17,7 @@ html {
   caret-color: var(--lila);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--alto-cabecera);
+  overscroll-behavior-y: none;
 }
 
 body {
